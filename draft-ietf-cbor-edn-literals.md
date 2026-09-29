@@ -1550,9 +1550,16 @@ the processing options that can be selected.
 
 ## Syntax, Semantics, Examples
 
-Encoding indicators ({{tab-ei-defined}}) start with
-an underscore, often followed by an alphanumeric character.
+Encoding indicators ({{tab-ei-defined}}) start with an underscore, often
+followed by alphanumeric characters.
 For example, `_` or `_3`.
+
+Encoding indicators indicate the specific CBOR encoding that was used,
+or is to be used, to represent a specific CBOR data item.
+
+This specification defines six encoding indicators.
+Additional encoding indicators could be defined in future standards
+track updates to this specification.
 
 | Encoding Indicator | Description                        | Reference         |
 |--------------------|------------------------------------|-------------------|
@@ -1562,10 +1569,6 @@ For example, `_` or `_3`.
 | _1                 | ai=25                              | RFC8949, RFC-XXXX |
 | _2                 | ai=26                              | RFC8949, RFC-XXXX |
 | _3                 | ai=27                              | RFC8949, RFC-XXXX |
-| _4                 | Reserved (for ai=28)               | RFC-XXXX          |
-| _5                 | Reserved (for ai=29)               | RFC-XXXX          |
-| _6                 | Reserved (for ai=30)               | RFC-XXXX          |
-| _7                 | Reserved (see _)                   | RFC8949, RFC-XXXX |
 {: #tab-ei-defined title="Encoding Indicators Defined by This Specification"}
 
 Encoding indicators can be ignored by anyone not

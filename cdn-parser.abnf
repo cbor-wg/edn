@@ -88,7 +88,8 @@ SOC             = S ["," S]
 streamstring    = "(_" MS string *(MSC string) SOC ")"
 spec            = ["_" [specchar]]
 specms          = ["_" [specchar] MS]
-specchar        = %x30-37 / %s"i"
+specchar        = %s"i" / %x30-33 / reserved-ei
+reserved-ei     = 1*wordchar ; reserved for standards track use
 
 double-quoted   = unescaped
                 / SQUOTE
@@ -169,4 +170,5 @@ lcldh           = lcalpha / DIGIT / "-"
 ucalpha         = %x41-5A ; A-Z
 ucldh           = ucalpha / DIGIT / "-"
 ALPHA           = lcalpha / ucalpha
+wordchar        = "_" / ALPHA / DIGIT ; [_a-z0-9A-Z]
 NONASCII        = %x80-D7FF / %xE000-10FFFF
