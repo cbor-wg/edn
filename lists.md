@@ -71,9 +71,6 @@
 {{tab-iana}}:
 : {{<<tab-iana}}
 
-{{tab-iana-ei}}:
-: {{<<tab-iana-ei}}
-
 {{new-media-type}}:
 : {{<<new-media-type}}
 

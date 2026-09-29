@@ -189,13 +189,9 @@ It updates {{RFC8949}} by obsoleting {{Section 8 of RFC8949@-cbor}}, and
 It is intended to serve as the single reference target that can be used
 in specifications that use CDN.
 
-It also specifies two registry-based extension points for the
-diagnostic notation:
-one for additional encoding indicators, and
-one for adding application-oriented "prefixed" literal forms.
-It uses these registries to add encoding indicators for a more
-complete coverage of encoding variation,
-and to add prefixed literal forms that enhance CDN with text
+It also specifies a registry-based extension point for the
+diagnostic notation, for adding application-oriented "prefixed" literal forms.
+It uses this registry to add prefixed literal forms that enhance CDN with text
 representations of various kinds of data items.
 Among others, these include epoch-based date/times, IP addresses
 and prefixes {{-iptag}}, as well cryptographic hash values computed from byte strings.
@@ -1554,10 +1550,24 @@ the processing options that can be selected.
 
 ## Syntax, Semantics, Examples
 
-Encoding indicators start with
-an underscore and comprise all immediately following characters that are alphanumeric or
-underscore.
+Encoding indicators ({{tab-ei-defined}}) start with
+an underscore, often followed by an alphanumeric character.
 For example, `_` or `_3`.
+
+| Encoding Indicator | Description                        | Reference         |
+|--------------------|------------------------------------|-------------------|
+| _                  | Indefinite-Length Encoding (ai=31) | RFC8949, RFC-XXXX |
+| _i                 | ai=0 to ai=23                      | RFC-XXXX          |
+| _0                 | ai=24                              | RFC8949, RFC-XXXX |
+| _1                 | ai=25                              | RFC8949, RFC-XXXX |
+| _2                 | ai=26                              | RFC8949, RFC-XXXX |
+| _3                 | ai=27                              | RFC8949, RFC-XXXX |
+| _4                 | Reserved (for ai=28)               | RFC-XXXX          |
+| _5                 | Reserved (for ai=29)               | RFC-XXXX          |
+| _6                 | Reserved (for ai=30)               | RFC-XXXX          |
+| _7                 | Reserved (see _)                   | RFC8949, RFC-XXXX |
+{: #tab-ei-defined title="Encoding Indicators Defined by This Specification"}
+
 Encoding indicators can be ignored by anyone not
 interested in this information.
 
@@ -1645,9 +1655,6 @@ The present specification allows making this explicit:
 `_i` ("immediate") stands for encoding with `ai=0` to `ai=23`, i.e.,
 it indicates that the argument is encoded directly in the initial byte
 of the CBOR item.
-
-Encoding indicators are an extension point for CDN; {{reg-ei}} defines
-a registry for additional values.
 
 Specific forms of encoding indicators are discussed in further detail
 in {{ei-container}} for arrays and maps and in {{ei-string}} for the
@@ -2297,70 +2304,6 @@ initial entries have the Change Controller "IETF".
 {: #tab-iana title="Initial Content of app-extension
 Identifier Registry"}
 
-## Encoding Indicators {#reg-ei}
-
-IANA is requested to create an "Encoding Indicators"
-registry in the newly created "Concise Diagnostic Notation" registry group
-\[IANA.concise-diagnostic-notation], with the policy "specification required"
-({{Section 4.6 of RFC8126@-ianacons}}).
-
-The experts are instructed to be frugal in the allocation of
-encoding indicators that are suggestive of generally applicable semantics,
-keeping them in reserve for encoding indicator registrations that are likely to enjoy wide
-use and can make good use of their conciseness.
-If the experts become aware of encoding indicators that are deployed and
-in use, they may also solicit a specification and initiate a registration on their own if
-they deem such a registration can avert potential future collisions.
-{: #de-instructions-ei}
-
-Each entry in the registry must include:
-
-{:vspace}
-Encoding Indicator:
-: an ASCII {{-ascii}} string that starts with an underscore letter and
-  can contain zero or more underscores, letters and digits after that
-  (`_[_A-Za-z0-9]*`). No other entry in the registry can have the same
-  Encoding Indicator.
-
-Description:
-: a brief description.
-  This description may employ an abbreviation of the form `ai=`nn,
-  where nn is the numeric value of the field _additional information_, the
-  low-order 5 bits of the initial byte (see {{Section 3 of RFC8949@-cbor}}).
-
-Change Controller:
-: (see {{Section 2.3 of RFC8126@-ianacons}})
-
-Reference:
-: a reference document that provides a description of the
-  app-extension identifier
-
-
-The initial content of the registry is shown in {{tab-iana-ei}}; all
-initial entries have the Change Controller "IETF".
-
-| Encoding Indicator | Description                        | Reference         |
-|--------------------|------------------------------------|-------------------|
-| _                  | Indefinite-Length Encoding (ai=31) | RFC8949, RFC-XXXX |
-| _i                 | ai=0 to ai=23                      | RFC-XXXX          |
-| _0                 | ai=24                              | RFC8949, RFC-XXXX |
-| _1                 | ai=25                              | RFC8949, RFC-XXXX |
-| _2                 | ai=26                              | RFC8949, RFC-XXXX |
-| _3                 | ai=27                              | RFC8949, RFC-XXXX |
-| _4                 | Reserved (for ai=28)               | RFC-XXXX          |
-| _5                 | Reserved (for ai=29)               | RFC-XXXX          |
-| _6                 | Reserved (for ai=30)               | RFC-XXXX          |
-| _7                 | Reserved (see _)                   | RFC8949, RFC-XXXX |
-{: #tab-iana-ei title="Initial Content of Encoding Indicator Registry"}
-
-
-{:aside}
->
-As the "Reference" column reflects, all the encoding indicators
-initially registered are already defined in {{Section 8.1 of RFC8949@-cbor}},
-with the exception of `_i`, which is defined in {{grammar}} of the
-present document.
-
 
 ## Media Type
 
@@ -2466,9 +2409,8 @@ analogous sense.
 Security considerations documented in {{-cddl}} for the CDDL language
 often are also applicable to the CDN language in an analogous sense.
 
-The CDN specification defines two explicit extension points:
-app-extension identifiers ({{appext-iana}}) and encoding
-indicators ({{reg-ei}}).
+The CDN specification defines an explicit extension point:
+app-extension identifiers ({{appext-iana}}).
 Extensions introduced through these can have their own security
 considerations, which need to be considered in the specification for
 the extension (see, e.g., {{Section 5 of -eref}}).
