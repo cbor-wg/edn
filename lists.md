@@ -83,6 +83,3 @@
 {{tab-content-format}}:
 : {{<<tab-content-format}}
 
-{{tab-tag-values}}:
-: {{<<tab-tag-values}}
-

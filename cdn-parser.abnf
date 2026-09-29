@@ -2,7 +2,7 @@ seq             = S [item *(MSC item) SOC]
 one-item        = S item S
 item            = map / array / tagged ; spec inside
                 / (number / string / prefixed) spec
-                / simple / ellipsis ; no spec
+                / simple ; no spec
                 / streamstring ; deprecated (spec inside)
 
 number          = hexfloat / hexint / octint / binint
@@ -20,8 +20,6 @@ nonfin          = %s"Infinity"
                 / %s"NaN"
 
 string          = dqstr / rawstring / sqstr / embedded
-
-ellipsis        = 3*"." ; "..." or more dots
 
 simple          = %s"false"
                 / %s"true"

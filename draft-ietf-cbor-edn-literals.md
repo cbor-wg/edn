@@ -45,7 +45,6 @@ normative:
   RFC9164: iptag
   RFC9485: iregexp
   IANA.cose: cose-reg
-  IANA.cbor-tags: tags
   IANA.media-types:
   IANA.core-parameters:
   BCP26: ianacons
@@ -252,9 +251,6 @@ diagnostic implementation to take note/take control of which of
 possibly several encoding variants is in use for a data item; this
 syntax always includes an underscore ("`_`") and therefore is visually
 easy to ignore.
-{{cdn-tags}} defines mechanisms
-for dealing with unknown prefixes as well as
-deliberately elided information.
 {{grammars}} gives the formal syntax of CDN in ABNF.
 This is followed by the conventional sections for
 {{<<sec-iana}} ({{<sec-iana}}),
@@ -394,7 +390,7 @@ diagnostic value of fully escaped characters may be desired or in
 environments where non-ASCII characters may not enjoy full data
 transparency.
 Similar to JSON, CDN is designed to allow a simple tool to convert any
-CDN (including CDN with app-extensions unknown to the tool)
+CDN
 into a fully escaped (printable ASCII and newlines only) form, as well
 as to inversely recover unescaped characters for all escapes where
 this is possible or for certain subsets of the characters (such as
@@ -555,7 +551,6 @@ A CDN file used for configuration might look like this (employing
   // Top-level config for the app
   "appName": "MyApp", // short name shown in UI
   "version": "1.2.0",
-  ...: ...
 }
 ~~~
 
@@ -1456,31 +1451,6 @@ implementations that support and are enabled for generation/ingestion
 of CDN for CBOR data items that are well-formed but not valid; see
 also {{text-validity}}.
 
-Besides strings, arguments to t1/b1 may include ellipses, in which
-case the result will be an ellipsis data item in turn (see
-{{elision}}).
-The semantic processing of these is governed by the
-following rules:
-
-* A single `...` is a general ellipsis, which by itself can stand for
-  any data item, but when used as argument to t1/b1 must stand in for
-  a string value.
-* Multiple adjacent ellipses are equivalent to a single ellipsis.
-* When an ellipsis is concatenated (on one or both sides) with
-  strings, the result is a CBOR tag number CPA888 that contains an
-  array with joined together spans of such strings plus the ellipses
-  represented by `/CPA/888(null)`.
-* Arguments with nested ellipses are flattened and the above
-  equivalences applied, so that, for instance, these values are
-  equivalent:
-
-      h'48656c6c6f...776f726c64'
-      b1<<h'48656c6c6f...', ..., h'...776f726c64'>>
-      b1<<'Hello', ..., 'world'>>
-
-* If there is no ellipsis in the concatenated list, the result of
-  processing the list will always be a single string data item.
-
 Creating Indefinite-length Encoded Strings: ilbs and ilts {#ilxs}
 ----------------------------------------------------------------------------
 
@@ -1763,188 +1733,6 @@ when it is desired to preserve the chunk structure.
 With this document, the `streamstring` syntax is now deprecated; new
 CDN documents should instead use the `ilbs`/`ilts` app-extensions
 ({{ilxs}}) to build indefinite-length encoded strings.
-
-
-
-Tag-based Representations of CDN Input in Binary CBOR {#cdn-tags}
-=====================================================
-
-In some cases, a CDN consumer cannot construct actual CBOR items that
-represent the CBOR data intended for eventual interchange.
-This document defines a CBOR tags-based representation for two such cases:
-
-* The CDN consumer does not know (or does not implement) an
-  app-extension identifier used in the CDN document
-  ({{unknown}}) but wants to preserve the information for a later
-  processor.
-
-* The generator of some CDN intended for human consumption (such as in
-  a specification document) may not want to include parts of the final
-  data item, destructively replacing complete subtrees or possibly
-  just parts of a lengthy string by _elisions_ ({{elision}}).
-
-{:aside}
->
-Implementation note:
-Typically, the ultimate applications will fail if they encounter tags
-unknown to them, which the ones defined in this section likely are.
-Where chains of tools are involved in processing CDN, it may be useful
-to fail earlier than at the ultimate receiver in the chain unless
-specific processing options (e.g., command line flags) are given that
-indicate which of these CDN-related tags are expected at this stage in the
-chain.
-
-Handling unknown app-extension identifiers {#unknown}
---------------------------------------------------
-
-During ingestion of CDN,
-prefixed literals are usually decoded and
-transformed into the corresponding data item.
-If an app-extension is not known or not implemented by the
-ingesting process, this is usually an error and processing has to
-stop.
-
-However, in certain cases, it can be desirable to exceptionally carry an
-uninterpreted app-extension literal in an ingested
-data item, allowing to postpone its decoding to a specific later
-stage of ingestion.
-
-This specification defines a CBOR Tag for this purpose:
-The Diagnostic Notation Unresolved App-Extension Tag, tag
-number CPA999 ({{iana-tags}}).
-The content of this tag is an array of a text string for the
-app-extension prefix, and another array:
-
-* For app-strings, the second array contains a single item, a text
-string containing the text notated by the single-quoted string in the
-app-string.
-* For app-sequences, the second array contains zero or more items,
-which represent each item in the sequence contained in the
-app-sequence.
-
-For example, `cri'https://example.com'` can be represented as
-`/CPA/ 999(["cri", ["https://example.com"]])`, and
-`hash<<"data", -44>>` as `/CPA/ 999(["hash", ["data", -44]])`.
-
-<!-- edn-abnf -fe "cri'https://example.com'" -->
-<!-- edn-abnf -fe 'hash<<"data", -44>>' -->
-
-If a stage of ingestion is not prepared to handle the Unresolved
-App-Extension Tag, this is an error and processing has to
-stop, as if this stage had been ingesting an unknown or unimplemented
-app-extension literal itself.
-
-[^cpa]
-
-[^cpa]: RFC-Editor: This document uses the CPA (code point allocation)
-      convention described in [I-D.bormann-cbor-draft-numbers].  For
-      each usage of the term "CPA", please remove the prefix "CPA"
-      from the indicated value and replace the residue with the value
-      assigned by IANA; perform an analogous substitution for all other
-      occurrences of the prefix "CPA" in the document.  Finally,
-      please remove this note.
-
-Handling information deliberately elided from a CDN document {#elision}
--------------------------------------------------------------
-
-When using CDN for exposition in a document or on a whiteboard, it is
-often useful to be able to leave out parts of a CDN document that are
-not of interest at that point of the exposition.
-
-To facilitate this, this specification
-supports the use of an _ellipsis_ (notated as three or more dots
-in a row, as in `...`) to indicate parts of a CDN document that have
-been elided (and therefore cannot be reconstructed).
-
-Upon ingesting CDN as a representation of a CBOR data item for further
-processing, the occurrence of an ellipsis usually is an error and
-processing has to stop.
-
-However, it is useful to be able to process CDN documents with
-ellipses in the automation scripts for the documents using them.
-This specification defines a CBOR Tag that can be used in the ingestion
-for this purpose:
-
-The Diagnostic Notation Ellipsis Tag, tag number CPA888 ({{iana-tags}}).
-The content of this tag is one of:
-
-1. null (indicating a data item entirely replaced by an ellipsis);
-2. an array, the elements of which are alternating between parts
-   of a string and the actual elisions, represented as ellipses
-   carrying a null as content.
-
-Elisions can stand in for entire subtrees, e.g. in:
-
-~~~ cbor-diag
-[1, 2, ..., 3]
-{ "a": 1,
-  "b": ...,
-  ...: ...
-}
-~~~
-
-A single ellipsis (or key/value pair of ellipses) can imply eliding
-multiple elements in an array (members in a map). If more detailed
-control is required, a data definition language such as CDDL can be
-employed.
-(Note that the tag-based representation form defined here does not allow multiple
-key/value pairs with an ellipsis as a key: the CBOR data item would
-not be valid.)
-
-Subtree elisions can be represented in a CBOR data item by using
-`/CPA/888(null)` as the placeholder CBOR data item:
-
-~~~ cbor-diag
-[1, 2, 888(null), 3]
-{ "a": 1,
-  "b": 888(null),
-  888(null): 888(null)
-}
-~~~
-
-Elisions also can be used as part of a (text or byte) string:
-
-~~~ cbor-diag
-{ "contract": t1<<"Herewith I buy", ..., "gned: Alice & Bob">>
-  "bytes_in_IRI": b1<<'https://a.example/', ..., '&q=Übergrößenträger'>
-  "signature": h'4711...0815',
-}
-~~~
-
-The examples "contract" and "bytes_in_IRI" combine (text and byte)
-string concatenation via the t1/b1 app-extension ({{t1b1}}) with an
-ellipsis.
-The example
-"signature" uses special syntax that allows the use of ellipses
-between the bytes notated _inside_ `h''` literals.
-
-String elisions can be represented in a CBOR data item by a tag CPA888
-that wraps an array containing string parts alternating with ellipsis
-indicators:
-
-~~~ cbor-diag
-{ "contract": /CPA/888(["Herewith I buy", 888(null),
-                        "gned: Alice & Bob"]),
-  "bytes_in_IRI": 888(['https://a.example/', 888(null),
-                       '&q=Übergrößenträger']),
-  "signature": 888([h'4711', 888(null), h'0815']),
-}
-~~~
-
-Note that the use of elisions is different from "commenting out" CDN
-text, e.g.:
-
-
-~~~ cbor-diag
-{ "signature": h'4711/.../0815',
-  # ...: ...
-}
-~~~
-
-The consumer of this CDN will ignore the comments and therefore will
-have no idea after ingestion that some information has been elided;
-validation steps may then simply fail instead of being informed about
-the elisions.
 
 
 ABNF Definitions {#grammars}
@@ -2818,20 +2606,6 @@ TBD1 is to be assigned from the space 256..9999, according to the
 procedure "IETF Review or IESG Approval", preferably a number less
 than 1000.
 
-## Tags {#iana-tags}
-
-[^cpa]
-
-In the "CBOR Tags" registry {{-tags}}, IANA is requested to assign the
-tags in {{tab-tag-values}} from the "specification required" space
-(suggested assignments: 888 and 999), with the present document as the
-specification reference.
-
-| Tag    | Data Item     | Semantics                                            | Reference |
-| CPA888 | null or array | Diagnostic Notation Ellipsis                         | RFC-XXXX  |
-| CPA999 | array         | Diagnostic Notation<br>Unresolved App-Extension | RFC-XXXX  |
-{: #tab-tag-values cols='r l l' title="Values for Tags"}
-
 
 Security considerations {#seccons}
 =======================
@@ -2861,18 +2635,11 @@ is not on an allowlist.
 (This task can possibly be made less onerous by combining it with a
 mechanism for supplying any parameters that control such an extension.)
 
-Tools that process app-extensions — directly from their use in
-CDN or later via Tag CPA999 ({{unknown}}) — need to be configured out of
+Tools that process app-extensions need to be configured out of
 band to enable processing each specific app-extension only if
 that is desired.
 An allowlist built out of the mandatory-to-implement application
 extensions may be an exception.
-
-Similarly, inputs to validators may be prepared with partially
-specified subtrees by representing ellipses via Tag CPA888
-({{elision}}).
-Validators that want to accept such partially specified CBOR data
-items need to require explicit configuration to do so.
 
 --- back
 
@@ -2934,7 +2701,6 @@ Important differences include:
   : ~~~ cbor-diag
     98([h'', # empty encoded protected header
         {},  # empty unprotected header
-        ...  # rest elided here
        ])
     ~~~
 
@@ -2948,7 +2714,6 @@ Important differences include:
   CDN:
   : ~~~ cbor-diag
     98([<< {/alg/ 1: -7 /ECDSA 256/} >>, # == h'a10126'
-        ...                              # rest elided here
        ])
     ~~~
 
