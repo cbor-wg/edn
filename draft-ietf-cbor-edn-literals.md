@@ -137,8 +137,14 @@ addresses and prefixes.
 
 [^status]:
     (This cref will be removed by the RFC editor:)\\
-    This is a pull request relative to `-27`, avoiding the octal
-    ambiguity to C-style numbers.
+    This revision -28 attempts to reflect various feature removals
+    that have been discussed on the mailing list, as a delta to -27.
+    Note that, with the focus on the delta, this text is necessary somewhat inconsistent.
+    The chairs decided not to include further editorial improvements
+    that could achieve a greater degree of consistency.
+    The text may be misleading as some of the explanatory sections no
+    longer fully reflect the technical content.
+    The text also does not have WG input yet on any renaming decisions (CDN name, b1/t1 name).
 
 --- middle
 
