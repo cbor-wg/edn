@@ -4,7 +4,7 @@ v: 3
 title: >
   Concise Diagnostic Notation (CDN)
 docname: draft-ietf-cbor-edn-literals-latest
-# date: 2026-06-12
+# date: 2026-09-29
 
 keyword: Internet-Draft
 cat: std

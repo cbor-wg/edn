@@ -8,7 +8,8 @@ item            = map / array / tagged ; spec inside
 number          = hexfloat / hexint / octint / binint
                 / decnumber / nonfin
 sign            = "+" / "-"
-decnumber       = [sign] (("0" / DIGIT1 *DIGIT) ["." *DIGIT] / "." 1*DIGIT)
+decnumber       = [sign] (("0" / DIGIT1 *DIGIT) ["." *DIGIT]
+                         / "." 1*DIGIT)
                          ["e" [sign] 1*DIGIT]
 hexfloat        = [sign] "0x" (1*HEXDIG ["." *HEXDIG] / "." 1*HEXDIG)
                          "p" [sign] 1*DIGIT
