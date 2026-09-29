@@ -248,7 +248,7 @@ easy to ignore.
 This is followed by the conventional sections for
 {{<<sec-iana}} ({{<sec-iana}}),
 {{<<seccons}} ({{<seccons}}),
-and References ({{<sec-normative-references}}, {{<sec-informative-references}}).
+and {{<<sec-combined-references}} ({{<sec-combined-references}}).
 An informational comparison of CDN with CDDL follows in
 {{cdn-and-cddl}}.
 

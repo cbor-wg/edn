@@ -62,6 +62,9 @@
 {{tab-equiv-hash}}:
 : {{<<tab-equiv-hash}}
 
+{{tab-ei-defined}}:
+: {{<<tab-ei-defined}}
+
 {{tab-ei}}:
 : {{<<tab-ei}}
 
