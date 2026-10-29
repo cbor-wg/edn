@@ -4,7 +4,7 @@ v: 3
 title: >
   Concise Diagnostic Notation (CDN)
 docname: draft-ietf-cbor-edn-literals-latest
-# date: 2026-09-29
+# date: 2026-10-29
 
 keyword: Internet-Draft
 cat: std
@@ -134,13 +134,11 @@ addresses and prefixes.
 
 [^status]:
     (This cref will be removed by the RFC editor:)\\
-    This revision -28 attempts to reflect various feature removals
-    that have been discussed on the mailing list, as a delta to -27.
-    Note that, with the focus on the delta, this text is necessary somewhat inconsistent.
-    The chairs decided not to include further editorial improvements
-    that could achieve a greater degree of consistency.
-    The text may be misleading as some of the explanatory sections no
-    longer fully reflect the technical content.
+    This revision
+    `-29` attempts to implement various change requests not covered in
+    `-28` that have been discussed in the 2026-08-19 and 2026-09-30 WG
+    interim meetings, but does not attempt to reflect the outcome of
+    those discussions.
     The text also does not have WG input yet on any renaming decisions (CDN name, b1/t1 name).
 
 --- middle
