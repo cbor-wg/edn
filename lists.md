@@ -3,6 +3,12 @@
 {:unnumbered}
 
 {:compact hangindent="11"}
+{{cstyle-comment}}:
+: {{<<cstyle-comment}}
+
+{{old-comment}}:
+: {{<<old-comment}}
+
 {{abnf-grammar}}:
 : {{<<abnf-grammar}}
 

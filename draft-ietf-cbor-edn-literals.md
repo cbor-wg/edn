@@ -15,6 +15,7 @@ updates: 8610, 8949
 pi: [toc, sortrefs, symrefs, compact, comments]
 kramdown_options:
   ol_start_at_first_marker: true
+  nested_ol_types: 1, i, a
 
 author:
   -
@@ -499,11 +500,14 @@ string literals, etc.):
       star or a slash, up to another slash, or
     * any text that starts with "`/*`" up to and including the next following "`*/`"
 
-* end-of-line comments, delimited by "`#`" or "`//`" and an end of line (LINE
+* end-of-line comments, delimited by "`#`"
+  <!-- or "`//`" -->
+  and an end of line (LINE
   FEED, U+000A):
 
   In a position that allows blank space, any text starting with "`#`"
-  or "`//`" and ending with and including the end of the line is
+  <!-- or "`//`" -->
+  and ending with and including the end of the line is
   considered blank space (and thus effectively a comment).
 
 Comments can be used to annotate a CBOR structure as in:
@@ -532,15 +536,15 @@ This reduces to `{1: 4, 3: 5, -1:
 h'6684523AB17337F173500E5728C628547CB37DFE68449C65F885D1B73B49EAE1'}`.
 
 A CDN file used for configuration might look like this (employing
-'//' end of line comments throughout and an ornamental C-Style comment at the start):
+'#' end of line comments throughout and an ornamental C-Style  comment at the start):
 
 ~~~ cbor-diag
 /* ### MyApp Configuration
- * John Example, 2026-06-09
+ * John Example, 2026-10-31
  */
 {
-  // Top-level config for the app
-  "appName": "MyApp", // short name shown in UI
+  # Top-level config for the app
+  "appName": "MyApp", # short name shown in UI
   "version": "1.2.0",
 }
 ~~~
@@ -567,18 +571,19 @@ comment delimiter.
 It however also hinted at the potential desire to add
 end-of-line comments, mentioning both "`//`" and "`#`" as start delimiters.
 
-The present specification adds both, as well as C-style inline
-comments ("`/*`" and "`*/`" delimiters).
+The present specification adds "`#`" end-of-line comments,
+as well as C-style inline comments (between "`/*`" and "`*/`" delimiters).
 
 This introduces a backwards-incompatible change, restricting
-slash-delimited comments that were allowed by {{Section G.6 of RFC8610}}
-in two ways:
+slash-delimited comments that were allowed by {{Section G.6 of RFC8610}}:
 
 * Inline comments no longer can be empty: The construct "`//`" that was
-  an empty comment in {{Section G.6 of RFC8610}} is now used instead to introduce an
-  end-of-line comment.
-  (Note that "`//`" still can be used in what is visually "within" a
-  slash-delimited comment like in the second example below; its first
+  an empty comment in {{Section G.6 of RFC8610}} is too easy to mistake
+  for a common JSON extension that introduces an end-of-line comment,
+  which is not provided by CDN.
+  It therefore raises an error in CDN.
+  (Note that the character sequence "`//`" may occur visually "within" a
+  slash-delimited comment like in {{old-comment}} below: its first
   slash actually ends the current comment and the second slash starts
   a new one.)
 * Enabling the use of C-style inline comments can extend the scope of
@@ -587,17 +592,19 @@ in two ways:
   C-style comment that goes on up to a "`*/`".
 
 As an example for what is enabled by this change, the introduction of C-style inline comments enables a
-comment explaining a COSE algorithm identifier, as in
+comment explaining a COSE algorithm identifier, as in {{cstyle-comment}},
 
 ~~~ cbor-diag
 4 /* HMAC 256/64 */
 ~~~
+{: #cstyle-comment title="C-Style Inline Comment with a Slash"}
 
-instead of the previously conventional, but often less familiar
+instead of the previously conventional, but often less familiar {{old-comment}}:
 
 ~~~ cbor-diag
 4 / HMAC 256//64 /
 ~~~
+{: #old-comment title="Traditional Inline Comment Working Around a Slash"}
 
 ## Numbers
 
@@ -614,11 +621,10 @@ point values.
 Numbers composed only of digits (of the respective base) are
 interpreted as CBOR integers (major type 0/1, or where the number
 cannot be represented in this way, major type 6 with tag 2/3).
-A leading "`+`" sign is a no-op, and a leading "`-`" sign inverts the
-sign of the number.
-So `0` and `+0` represent the same integer zero, as does `-0`.
-Similarly,
-`1` and `+1` stand for the same positive integer one, and
+Any input representing a number with a leading "`+`" sign raises an error.
+A leading "`-`" sign inverts the sign of the number.
+So `0` and `-0` represent the same integer zero,
+`1` stands for a positive integer one, and
 `-1` designates the negative integer minus one.
 
 <aside markdown="1">
@@ -660,8 +666,8 @@ different row.
 |------------------------------------------------|---------------------|
 | `4711`, `0x1267`, `0o11147`, `0b1001001100111` | `19 1267` # uint    |
 | `1.5`, `0.15e1`, `15e-1`, `0x1.8p0`, `0x18p-4` | `F9 3E00` # float16 |
-| `0`, `+0`, `-0`                                | `00     ` # uint    |
-| `0.0`, `+0.0`                                  | `F9 0000` # float16 |
+| `0`, `-0`                                      | `00     ` # uint    |
+| `0.0`,                                         | `F9 0000` # float16 |
 | `-0.0`                                         | `F9 8000` # float16 |
 | `Infinity`                                     | `F9 7C00` # float16 |
 | `-Infinity`                                    | `F9 FC00` # float16 |
@@ -707,7 +713,7 @@ point values" }
 </aside>
 
 <!--decnumber-->
-See items {{<decnumber}} to {{<intnumber}} in the bullet list at the end of {{grammar}} for additional details of the CDN number syntax.
+See item {{<anynumber}} <!-- {{<decnumber} to {{<intnumber}} --> in the bullet list at the end of {{grammar}} for additional details of the CDN number syntax.
 
 (Note that literals for further number formats, e.g., for representing
 rational numbers as fractions, or for other NaN values than the one called `NaN`, can
@@ -1753,16 +1759,12 @@ provided in {{h-grammar}} and {{b64-grammar}}.
 {: #abnf-grammar title="Overall ABNF Definition of CDN"
    sourcecode-name="cdn.abnf"}
 
+Any input that matches `"//"` in `eol-comment` raises an error.
+
 While an ABNF grammar defines the set of character strings that are
 considered to be valid CDN by this ABNF, the mapping of these
 character strings into the generic data model of CBOR is not always
 obvious.
-
-[^move3]
-
-[^move3]: Further information can be moved up to Section 2 by
-    splitting it up into information specific to the ABNF grammar and
-    general information.
 
 The following additional items should help in the interpretation:
 
@@ -1775,65 +1777,74 @@ The following additional items should help in the interpretation:
   character repertoire used for CDN source text and, in particular,
   the special handling of newline characters in the source.
 
-3. {: #decnumber}
-  `decnumber` stands for an integer in the usual decimal notation, unless at
-  least one of the optional parts starting with "." and "e" are
-  present, in which case it stands for a floating point value in the
-  usual decimal notation.  Note that the grammar allows `3.` for
-  `3.0` and `.3` for `0.3` (also for hexadecimal floating point
-  below); implementers are advised that some platform numeric parsers
-  accept only a subset of the floating point syntax in this document
-  and may require some preprocessing to use here.
+3. {: #anynumber}
+   Numbers:
 
-4. `hexint`, `octint`, and `binint` stand for an integer in the usual base 16/hexadecimal
-  ("0x"), base 8/octal ("0o"), or base 2/binary ("0b") notation.
-  `hexfloat` stands
-  for a floating point number in the usual hexadecimal notation (which
-  uses a mantissa in hexadecimal and an exponent in decimal notation,
-  see Section 5.12.3 of {{IEEE754}}, Section 6.4.4.3 of {{C}}, or Section
-  5.13.4 of {{Cplusplus}}; floating-suffix/floating-point-suffix from
-  the latter two is not used here).
+    Any `number` that starts with a "+" sign (rule `sign`) raises an error.
 
-5. {: #intnumber}
-   For `hexint`, `octint`, `binint`, and when `decnumber` stands for an integer, the
-   corresponding CBOR data item is represented using major type 0 or 1
-   if possible, or using tag 2 or 3 if not.
-   In the latter case, this specification does not define any encoding
-   indicators that apply.
-   If fine control over encoding is desired, this can be expressed by
-   being explicit about the representation as a tag:
-   E.g., `987654321098765432310`, which is equivalent to `2(h'35 8a 75
-   04 38 f3 80 f5 f6')` in its Preferred Serialization, might be
-   written as `2_3(h'00 00 00 35 8a 75 04 38 f3 80 f5 f6'_1)` if
-   leading zeros need to be added during serialization to obtain
-   specific sizes for tag head, byte string head, and the overall byte
-   string.
+    1. {: #decnumber}
+      `decnumber` stands for an integer in the usual decimal notation, unless at
+      least one of the optional parts starting with "." and "e" are
+      present, in which case it stands for a floating point value in the
+      usual decimal notation.  Note that the grammar allows `3.` for
+      `3.0` and `.3` for `0.3` (also for hexadecimal floating point
+      below); implementers are advised that some platform numeric parsers
+      accept only a subset of the floating point syntax in this document
+      and may require some preprocessing to use here.
 
-    When `decnumber` stands for a floating point value, and for
-    `hexfloat` and `nonfin`, a floating point data item with major
-    type 7 is used; diagnostic implementations employ Preferred
-    Serialization unless the item was modified by an
-    encoding indicator, which then needs to be `_1`, `_2`, or `_3`.
-    For this, the number range needs to fit into an {{IEEE754}} binary64 (or the size
-    corresponding to the encoding indicator), and the precision will be
-    adjusted to binary64 before further applying Preferred Serialization
-    (or to the size corresponding to the encoding indicator).
-    Tag 4/5 representations are not generated in these cases.
-    Future app-prefixes could be defined to allow more control for
-    obtaining a tag 4/5 representation directly from a hex or decimal
-    floating point literal.
+    2. `hexint`, `octint`, and `binint` stand for an integer in the usual base 16/hexadecimal
+      ("0x"), base 8/octal ("0o"), or base 2/binary ("0b") notation.
+      `hexfloat` stands
+      for a floating point number in the usual hexadecimal notation (which
+      uses a mantissa in hexadecimal and an exponent in decimal notation,
+      see Section 5.12.3 of {{IEEE754}}, Section 6.4.4.3 of {{C}}, or Section
+      5.13.4 of {{Cplusplus}}; floating-suffix/floating-point-suffix from
+      the latter two is not used here).
+
+    3. {: #intnumber}
+       For `hexint`, `octint`, `binint`, and when `decnumber` stands for an integer, the
+       corresponding CBOR data item is represented using major type 0 or 1
+       if possible, or using tag 2 or 3 if not.
+       In the latter case, this specification does not define any encoding
+       indicators that apply.
+       If fine control over encoding is desired, this can be expressed by
+       being explicit about the representation as a tag:
+       E.g., `987654321098765432310`, which is equivalent to `2(h'35 8a 75
+       04 38 f3 80 f5 f6')` in its Preferred Serialization, might be
+       written as `2_3(h'00 00 00 35 8a 75 04 38 f3 80 f5 f6'_1)` if
+       leading zeros need to be added during serialization to obtain
+       specific sizes for tag head, byte string head, and the overall byte
+       string.
+
+     4. {:floatnumber}
+        When `decnumber` stands for a floating point value, and for
+        `hexfloat` and `nonfin`, a floating point data item with major
+        type 7 is used; diagnostic implementations employ Preferred
+        Serialization unless the item was modified by an
+        encoding indicator, which then needs to be `_1`, `_2`, or `_3`.
+        For this, the number range needs to fit into an {{IEEE754}} binary64 (or the size
+        corresponding to the encoding indicator), and the precision will be
+        adjusted to binary64 before further applying Preferred Serialization
+        (or to the size corresponding to the encoding indicator).
+        Tag 4/5 representations are not generated in these cases.
+        Future app-prefixes could be defined to allow more control for
+        obtaining a tag 4/5 representation directly from a hex or decimal
+        floating point literal.
 
 6. {: #spec} `spec` stands for an encoding indicator.
   See {{encoding-indicators}} for details.
 
 7. {: #rawstring-grammar}
-  The ABNF grammar for raw strings is lenient; a parser needs to
-  implement the ABNF comments on `alikerawdelim` and `shortrawdelim` as
-  well.
-  `shortrawdelim` only matches sequences of backquotes that are
-  shorter than `startrawdelim`.
-  `alikerawdelim` only matches sequences of backquotes that are
-  exactly as long as `startrawdelim`.
+   The ABNF grammar for raw strings is lenient; a parser needs to
+   implement the ABNF comments on `alikerawdelim` and `shortrawdelim` as
+   well.
+
+    Any input that matches a `startrawdelim` of more than 8 characters raises an error.
+
+    `shortrawdelim` only matches sequences of backquotes that are
+    shorter than `startrawdelim`.
+    `alikerawdelim` only matches sequences of backquotes that are
+    exactly as long as `startrawdelim`.
 
   {:aside}
   > In a PEG parser that implements predicates, these matching rules
@@ -1931,6 +1942,9 @@ comment         = "/" non-slash-star *non-slash "/"
 {: #abnf-grammar-h sourcecode-name="cdn-ext-h.abnf"
 title="ABNF Definition of Hexadecimal Representation of a Byte String"
 }
+
+Any input that matches `"//"` in `eol-comment` and/or `ends-in-star`
+in `comment` raises an error.
 
 {:aside}
 >
@@ -2156,6 +2170,9 @@ h-comment = "/" h-non-slash-star *h-non-slash "/"
 title="ABNF Definition for Integrated Hex Parser"
 }
 
+Any input that matches `"//"` in `eol-comment` and/or `h-ends-in-star`
+in `h-comment` raises an error.
+
 
 ### b64'': ABNF Definition of Integrated Parser {#sq-b64-grammar}
 
@@ -2206,6 +2223,8 @@ rh-comment = "/" rh-non-slash-star *rh-non-slash "/"
 title="ABNF Definition for Integrated Raw String Hex Parser"
 }
 
+Any input that matches `"//"` in `eol-comment` and/or `rh-ends-in-star`
+in `rh-comment` raises an error.
 
 ### b64``: ABNF Definition of Integrated Parser {#sq-b64-raw-grammar}
 
@@ -2468,9 +2487,11 @@ Important differences include:
   line characters, while CDN finds nothing in JSON that could be inherited here.
   Inspired by JavaScript, CDN simplifies JavaScript's copy of the
   original C comment syntax to be delimited by single slashes (where
-  line breaks are not of interest); it also adds traditional C-style
-  inline comments (`/*` ... `*/`) and end-of-line comments
-  that start with `#` or `//`.
+  line breaks are not of interest); it also adds end-of-line comments
+  that start with `#`.
+  <!-- line breaks are not of interest); it also adds traditional C-style -->
+  <!-- inline comments (`/*` ... `*/`) and end-of-line comments -->
+  <!-- that start with `#` or `//`. -->
 
   {:compact}
   CDN:
