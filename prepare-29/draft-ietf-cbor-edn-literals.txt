@@ -4,9 +4,9 @@
 
 Network Working Group                                         C. Bormann
 Internet-Draft                                    Universität Bremen TZI
-Updates: 8610, 8949 (if approved)                      29 September 2026
+Updates: 8610, 8949 (if approved)                        31 October 2026
 Intended status: Standards Track                                        
-Expires: 2 April 2027
+Expires: 4 May 2027
 
 
                    Concise Diagnostic Notation (CDN)
@@ -26,16 +26,12 @@ Abstract
    of IP addresses and prefixes.
 
 
-   // (This cref will be removed by the RFC editor:) This revision -28
-   // attempts to reflect various feature removals that have been
-   // discussed on the mailing list, as a delta to -27.  Note that, with
-   // the focus on the delta, this text is necessary somewhat
-   // inconsistent.  The chairs decided not to include further editorial
-   // improvements that could achieve a greater degree of consistency.
-   // The text may be misleading as some of the explanatory sections no
-   // longer fully reflect the technical content.  The text also does
-   // not have WG input yet on any renaming decisions (CDN name, b1/t1
-   // name).
+   // (This cref will be removed by the RFC editor:) This revision -29
+   // attempts to implement various change requests not covered in -28
+   // that have been discussed in the 2026-08-19 and 2026-09-30 WG
+   // interim meetings, but does not attempt to reflect the outcome of
+   // those discussions.  The text also does not have WG input yet on
+   // any renaming decisions (CDN name, b1/t1 name).
 
 About This Document
 
@@ -51,15 +47,16 @@ About This Document
    https://mailarchive.ietf.org/arch/browse/cbor/.  Subscribe at
    https://www.ietf.org/mailman/listinfo/cbor/.
 
-
-
-Bormann                   Expires 2 April 2027                  [Page 1]
-
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
-
-
    Source for this draft and an issue tracker can be found at
    https://github.com/cbor-wg/edn-literal.
+
+
+
+
+Bormann                    Expires 4 May 2027                   [Page 1]
+
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+
 
 Status of This Memo
 
@@ -76,7 +73,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 2 April 2027.
+   This Internet-Draft will expire on 4 May 2027.
 
 Copyright Notice
 
@@ -106,17 +103,17 @@ Table of Contents
    2.  Concise Diagnostic Notation (CDN) . . . . . . . . . . . . . .  10
      2.1.  Comments  . . . . . . . . . . . . . . . . . . . . . . . .  11
        2.1.1.  Discussion  . . . . . . . . . . . . . . . . . . . . .  13
-
-
-
-Bormann                   Expires 2 April 2027                  [Page 2]
-
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
-
-
-     2.2.  Numbers . . . . . . . . . . . . . . . . . . . . . . . . .  13
+     2.2.  Numbers . . . . . . . . . . . . . . . . . . . . . . . . .  14
      2.3.  Strings . . . . . . . . . . . . . . . . . . . . . . . . .  17
        2.3.1.  Double-Quoted String Literals . . . . . . . . . . . .  17
+
+
+
+Bormann                    Expires 4 May 2027                   [Page 2]
+
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+
+
        2.3.2.  Single-Quoted String Literals . . . . . . . . . . . .  18
        2.3.3.  Raw String Literals . . . . . . . . . . . . . . . . .  19
        2.3.4.  CBOR Sequence Literals  . . . . . . . . . . . . . . .  21
@@ -145,34 +142,34 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
            Notation  . . . . . . . . . . . . . . . . . . . . . . . .  39
      5.2.  ABNF Definitions for App-Extension Content  . . . . . . .  45
        5.2.1.  h: ABNF Definition of Hexadecimal representation of a
-               byte string . . . . . . . . . . . . . . . . . . . . .  46
+               byte string . . . . . . . . . . . . . . . . . . . . .  47
        5.2.2.  b64: ABNF Definition of Base64 representation of a byte
                string  . . . . . . . . . . . . . . . . . . . . . . .  47
        5.2.3.  dt: ABNF Definition of RFC 3339 Representation of a
                Date/Time . . . . . . . . . . . . . . . . . . . . . .  48
        5.2.4.  ip: ABNF Definition of Textual Representation of an IP
-               Address . . . . . . . . . . . . . . . . . . . . . . .  48
+               Address . . . . . . . . . . . . . . . . . . . . . . .  49
      5.3.  ABNF Definitions for Integrated Extension Parsers . . . .  49
        5.3.1.  h'': ABNF Definition of Integrated Parser . . . . . .  51
-       5.3.2.  b64'': ABNF Definition of Integrated Parser . . . . .  51
+       5.3.2.  b64'': ABNF Definition of Integrated Parser . . . . .  52
        5.3.3.  h``: ABNF Definition of Integrated Parser . . . . . .  52
        5.3.4.  b64``: ABNF Definition of Integrated Parser . . . . .  52
-   6.  IANA Considerations . . . . . . . . . . . . . . . . . . . . .  52
+   6.  IANA Considerations . . . . . . . . . . . . . . . . . . . . .  53
      6.1.  Concise Diagnostic Notation App-extension Identifiers
            Registry  . . . . . . . . . . . . . . . . . . . . . . . .  53
-     6.2.  Media Type  . . . . . . . . . . . . . . . . . . . . . . .  54
-     6.3.  Content-Format  . . . . . . . . . . . . . . . . . . . . .  55
-
-
-
-Bormann                   Expires 2 April 2027                  [Page 3]
-
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
-
-
+     6.2.  Media Type  . . . . . . . . . . . . . . . . . . . . . . .  55
+     6.3.  Content-Format  . . . . . . . . . . . . . . . . . . . . .  56
    7.  Security considerations . . . . . . . . . . . . . . . . . . .  56
-   8.  References  . . . . . . . . . . . . . . . . . . . . . . . . .  56
-     8.1.  Normative References  . . . . . . . . . . . . . . . . . .  56
+   8.  References  . . . . . . . . . . . . . . . . . . . . . . . . .  57
+     8.1.  Normative References  . . . . . . . . . . . . . . . . . .  57
+
+
+
+Bormann                    Expires 4 May 2027                   [Page 3]
+
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+
+
      8.2.  Informative References  . . . . . . . . . . . . . . . . .  59
    Appendix A.  CDN and CDDL . . . . . . . . . . . . . . . . . . . .  61
    List of Figures . . . . . . . . . . . . . . . . . . . . . . . . .  62
@@ -212,20 +209,6 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
    in protocol elements exchanged between systems engaged in processes
    outside those listed here.
 
-
-
-
-
-
-
-
-
-
-Bormann                   Expires 2 April 2027                  [Page 4]
-
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
-
-
    This document consolidates and formalizes the definition of CDN,
    providing a formal grammar (see Section 5.1 and Section 5.2), and
    incorporating small changes based on implementation experience.  It
@@ -233,6 +216,15 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
    [RFC8610] by obsoleting Appendix G of [RFC8610].  It is intended to
    serve as the single reference target that can be used in
    specifications that use CDN.
+
+
+
+
+
+Bormann                    Expires 4 May 2027                   [Page 4]
+
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+
 
    It also specifies a registry-based extension point for the diagnostic
    notation, for adding application-oriented "prefixed" literal forms.
@@ -274,19 +266,21 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
    of CBOR data items.  For instance, [YAML] [RFC9512] is able to
    represent most CBOR data items, possibly requiring use of YAML's
    extension points.  YAML does not provide certain features that can be
-
-
-
-Bormann                   Expires 2 April 2027                  [Page 5]
-
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
-
-
    useful with tools and documents needing text-based representations of
    CBOR data items (such as embedded CBOR or encoding indicators), but
    it does provide a host of other features that CDN does not provide
    such as anchor/alias data sharing, at a cost of higher implementation
    and learning complexity.
+
+
+
+
+
+
+Bormann                    Expires 4 May 2027                   [Page 5]
+
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+
 
 1.1.  Structure of This Document
 
@@ -327,22 +321,22 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
    used for examples in the text where this is needed to remain
    unambiguous.
 
-
-
-
-
-
-
-Bormann                   Expires 2 April 2027                  [Page 6]
-
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
-
-
    Superscript notation denotes exponentiation.  For example, 2 to the
    power of 64+1 is notated: 2^(64+1).  In the plain-text rendition of
    this specification, superscript notation is not available and
    exponentiation is therefore rendered by the surrogate notation seen
    here in the plain-text rendition.
+
+
+
+
+
+
+
+Bormann                    Expires 4 May 2027                   [Page 6]
+
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+
 
    The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
    "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and
@@ -386,18 +380,19 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
    Because of this, a deterministic representation is not defined for
    CDN.  More generally speaking, there is no expectation for
    "roundtripping": Converting CDN to binary CBOR and back to CDN will
-
-
-
-Bormann                   Expires 2 April 2027                  [Page 7]
-
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
-
-
    generally not achieve exactly the same result as the original input
    CDN.  This possibly was created by humans or by a different CDN
    generator and may contain presentation information that is not
    represented in the binary CBOR.
+
+
+
+
+
+Bormann                    Expires 4 May 2027                   [Page 7]
+
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+
 
 1.3.3.  Basic Output Format
 
@@ -441,21 +436,20 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
    (Section 3) and one specific to diagnostic processing of encoding
    variants (Section 4).
 
-
-
-
-
-Bormann                   Expires 2 April 2027                  [Page 8]
-
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
-
-
    The present specification makes two changes to the [RFC8610]
    extensions that are not entirely backward compatible.  These changes
    are detailed in Section 2.1.1 and in the aside at the end of
    Section 2.3.  Some syntax from the original diagnostic notation is
    being deprecated (Section 4.3) and replaced (Section 3.6).  These
    changes are deemed acceptable now because the updated features were
+
+
+
+Bormann                    Expires 4 May 2027                   [Page 8]
+
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+
+
    originally introduced under more permissive conditions.  With CDN now
    more rigidly defined and focusing evolution on the new extension
    points, such changes are no longer foreseen.
@@ -501,9 +495,15 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
 
 
 
-Bormann                   Expires 2 April 2027                  [Page 9]
+
+
+
+
+
+
+Bormann                    Expires 4 May 2027                   [Page 9]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
    To deal with this variability in platform presentation of newlines,
@@ -557,9 +557,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
 
 
 
-Bormann                   Expires 2 April 2027                 [Page 10]
+Bormann                    Expires 4 May 2027                  [Page 10]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
    implementation enables such usage only explicitly by configuration
@@ -602,20 +602,20 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
       -  any text that starts with "/*" up to and including the next
          following "*/"
 
-   *  end-of-line comments, delimited by "#" or "//" and an end of line
-      (LINE FEED, U+000A):
+   *  end-of-line comments, delimited by "#" and an end of line (LINE
+      FEED, U+000A):
 
       In a position that allows blank space, any text starting with "#"
-      or "//" and ending with and including the end of the line is
-      considered blank space (and thus effectively a comment).
+      and ending with and including the end of the line is considered
+      blank space (and thus effectively a comment).
 
    Comments can be used to annotate a CBOR structure as in:
 
 
 
-Bormann                   Expires 2 April 2027                 [Page 11]
+Bormann                    Expires 4 May 2027                  [Page 11]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
    /grasp-message/ [/M_DISCOVERY/ 1, /session-id/ 10584416,
@@ -637,16 +637,16 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
    This reduces to {1: 4, 3: 5, -1:
    h'6684523AB17337F173500E5728C628547CB37DFE68449C65F885D1B73B49EAE1'}.
 
-   A CDN file used for configuration might look like this (employing
-   '//' end of line comments throughout and an ornamental C-Style
-   comment at the start):
+   A CDN file used for configuration might look like this (employing '#'
+   end of line comments throughout and an ornamental C-Style comment at
+   the start):
 
    /* ### MyApp Configuration
-    * John Example, 2026-06-09
+    * John Example, 2026-10-31
     */
    {
-     // Top-level config for the app
-     "appName": "MyApp", // short name shown in UI
+     # Top-level config for the app
+     "appName": "MyApp", # short name shown in UI
      "version": "1.2.0",
    }
 
@@ -669,9 +669,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
 
 
 
-Bormann                   Expires 2 April 2027                 [Page 12]
+Bormann                    Expires 4 May 2027                  [Page 12]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 2.1.1.  Discussion
@@ -682,19 +682,20 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
    add end-of-line comments, mentioning both "//" and "#" as start
    delimiters.
 
-   The present specification adds both, as well as C-style inline
-   comments ("/*" and "*/" delimiters).
+   The present specification adds "#" end-of-line comments, as well as
+   C-style inline comments (between "/*" and "*/" delimiters).
 
    This introduces a backwards-incompatible change, restricting slash-
-   delimited comments that were allowed by Appendix G.6 of [RFC8610] in
-   two ways:
+   delimited comments that were allowed by Appendix G.6 of [RFC8610]:
 
    *  Inline comments no longer can be empty: The construct "//" that
-      was an empty comment in Appendix G.6 of [RFC8610] is now used
-      instead to introduce an end-of-line comment.  (Note that "//"
-      still can be used in what is visually "within" a slash-delimited
-      comment like in the second example below; its first slash actually
-      ends the current comment and the second slash starts a new one.)
+      was an empty comment in Appendix G.6 of [RFC8610] is too easy to
+      mistake for a common JSON extension that introduces an end-of-line
+      comment, which is not provided by CDN.  It therefore raises an
+      error in CDN.  (Note that the character sequence "//" may occur
+      visually "within" a slash-delimited comment like in Figure 2
+      below: its first slash actually ends the current comment and the
+      second slash starts a new one.)
 
    *  Enabling the use of C-style inline comments can extend the scope
       of what previously were parsed as slash-delimited comments: for
@@ -704,13 +705,30 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
 
    As an example for what is enabled by this change, the introduction of
    C-style inline comments enables a comment explaining a COSE algorithm
-   identifier, as in
+   identifier, as in Figure 1,
 
    4 /* HMAC 256/64 */
 
+               Figure 1: C-Style Inline Comment with a Slash
+
    instead of the previously conventional, but often less familiar
+   Figure 2:
 
    4 / HMAC 256//64 /
+
+        Figure 2: Traditional Inline Comment Working Around a Slash
+
+
+
+
+
+
+
+
+Bormann                    Expires 4 May 2027                  [Page 13]
+
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+
 
 2.2.  Numbers
 
@@ -722,17 +740,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
    point values.  Numbers composed only of digits (of the respective
    base) are interpreted as CBOR integers (major type 0/1, or where the
    number cannot be represented in this way, major type 6 with tag 2/3).
-
-
-
-Bormann                   Expires 2 April 2027                 [Page 13]
-
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
-
-
-   A leading "+" sign is a no-op, and a leading "-" sign inverts the
-   sign of the number.  So 0 and +0 represent the same integer zero, as
-   does -0.  Similarly, 1 and +1 stand for the same positive integer
+   Any input representing a number with a leading "+" sign raises an
+   error.  A leading "-" sign inverts the sign of the number.  So 0 and
+   -0 represent the same integer zero, 1 stands for a positive integer
    one, and -1 designates the negative integer minus one.
 
       |  In addition to being a superset of JSON decimal numbers, the
@@ -771,19 +781,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
 
 
 
-
-
-
-
-
-
-
-
-
-
-Bormann                   Expires 2 April 2027                 [Page 14]
+Bormann                    Expires 4 May 2027                  [Page 14]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
       +========================================+===================+
@@ -793,9 +793,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
       +----------------------------------------+-------------------+
       | 1.5, 0.15e1, 15e-1, 0x1.8p0, 0x18p-4   | F9 3E00 # float16 |
       +----------------------------------------+-------------------+
-      | 0, +0, -0                              | 00      # uint    |
+      | 0, -0                                  | 00      # uint    |
       +----------------------------------------+-------------------+
-      | 0.0, +0.0                              | F9 0000 # float16 |
+      | 0.0,                                   | F9 0000 # float16 |
       +----------------------------------------+-------------------+
       | -0.0                                   | F9 8000 # float16 |
       +----------------------------------------+-------------------+
@@ -837,9 +837,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
 
 
 
-Bormann                   Expires 2 April 2027                 [Page 15]
+Bormann                    Expires 4 May 2027                  [Page 15]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
       |           +========================+=====================+
@@ -879,7 +879,7 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
       |               Table 2: Encoding indicators on floating
       |                             point values
 
-   See items 3 to 5 in the bullet list at the end of Section 5.1 for
+   See item 3 in the bullet list at the end of Section 5.1 for
    additional details of the CDN number syntax.
 
    (Note that literals for further number formats, e.g., for
@@ -893,9 +893,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
 
 
 
-Bormann                   Expires 2 April 2027                 [Page 16]
+Bormann                    Expires 4 May 2027                  [Page 16]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 2.3.  Strings
@@ -949,9 +949,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
 
 
 
-Bormann                   Expires 2 April 2027                 [Page 17]
+Bormann                    Expires 4 May 2027                  [Page 17]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
    "D\u{6f}mino's \u{1F073} + \u{2318}"   # \u{}-escape 3 chars
@@ -1005,9 +1005,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
 
 
 
-Bormann                   Expires 2 April 2027                 [Page 18]
+Bormann                    Expires 4 May 2027                  [Page 18]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
    Prefixed string literals (whether single-quoted after the prefix or a
@@ -1061,9 +1061,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
 
 
 
-Bormann                   Expires 2 April 2027                 [Page 19]
+Bormann                    Expires 4 May 2027                  [Page 19]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
    *  raw strings could not be used for empty string data items, which
@@ -1117,9 +1117,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
 
 
 
-Bormann                   Expires 2 April 2027                 [Page 20]
+Bormann                    Expires 4 May 2027                  [Page 20]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
    (The examples given here are minimal in that they show how the
@@ -1173,9 +1173,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
 
 
 
-Bormann                   Expires 2 April 2027                 [Page 21]
+Bormann                    Expires 4 May 2027                  [Page 21]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 2.3.5.  Validity of Text Strings
@@ -1229,9 +1229,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
 
 
 
-Bormann                   Expires 2 April 2027                 [Page 22]
+Bormann                    Expires 4 May 2027                  [Page 22]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
    be blank space (composed of at least one space, newline, and/or
@@ -1285,9 +1285,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
 
 
 
-Bormann                   Expires 2 April 2027                 [Page 23]
+Bormann                    Expires 4 May 2027                  [Page 23]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
    {1: "to", 1: "from"}
@@ -1341,9 +1341,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
 
 
 
-Bormann                   Expires 2 April 2027                 [Page 24]
+Bormann                    Expires 4 May 2027                  [Page 24]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
    The string-based forms use their string literal as a shorthand form
@@ -1397,9 +1397,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
 
 
 
-Bormann                   Expires 2 April 2027                 [Page 25]
+Bormann                    Expires 4 May 2027                  [Page 25]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
    sequence literal, the input is a CBOR sequence of elements of the
@@ -1453,9 +1453,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
 
 
 
-Bormann                   Expires 2 April 2027                 [Page 26]
+Bormann                    Expires 4 May 2027                  [Page 26]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
       h'48656c6c6f20776f726c64'
@@ -1497,7 +1497,7 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
    The value of the literal is a number representing the result of a
    conversion of the given Standard Date/Time String to an Epoch-Based
    Date/Time.  If fractional seconds are given in the text (production
-   time-secfrac in Figure 5), the value is a floating-point number; the
+   time-secfrac in Figure 7), the value is a floating-point number; the
    value is an integer number otherwise.  In the all-uppercase variant
    of the app-prefix, the value is enclosed in a tag number 1.
 
@@ -1509,9 +1509,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
 
 
 
-Bormann                   Expires 2 April 2027                 [Page 27]
+Bormann                    Expires 4 May 2027                  [Page 27]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
              +================================+==============+
@@ -1565,9 +1565,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
 
 
 
-Bormann                   Expires 2 April 2027                 [Page 28]
+Bormann                    Expires 4 May 2027                  [Page 28]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
    As an additional case, the uppercase app-string prefix IP can be used
@@ -1621,9 +1621,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
 
 
 
-Bormann                   Expires 2 April 2027                 [Page 29]
+Bormann                    Expires 4 May 2027                  [Page 29]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 3.4.  Cryptographic Hash Values: hash
@@ -1677,9 +1677,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
 
 
 
-Bormann                   Expires 2 April 2027                 [Page 30]
+Bormann                    Expires 4 May 2027                  [Page 30]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 3.5.  String Concatenation: b1 and t1
@@ -1733,9 +1733,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
 
 
 
-Bormann                   Expires 2 April 2027                 [Page 31]
+Bormann                    Expires 4 May 2027                  [Page 31]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 3.6.  Creating Indefinite-length Encoded Strings: ilbs and ilts
@@ -1789,9 +1789,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
 
 
 
-Bormann                   Expires 2 April 2027                 [Page 32]
+Bormann                    Expires 4 May 2027                  [Page 32]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
    🔧 "[float'fe00', float'fe00'_2, float'47110815']" -tpretty ➔
@@ -1845,9 +1845,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
 
 
 
-Bormann                   Expires 2 April 2027                 [Page 33]
+Bormann                    Expires 4 May 2027                  [Page 33]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
    When creating CDN as input for a diagnostic CBOR encoder in order to
@@ -1901,9 +1901,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
 
 
 
-Bormann                   Expires 2 April 2027                 [Page 34]
+Bormann                    Expires 4 May 2027                  [Page 34]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
           +====================+===================+===========+
@@ -1957,9 +1957,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
 
 
 
-Bormann                   Expires 2 April 2027                 [Page 35]
+Bormann                    Expires 4 May 2027                  [Page 35]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
         +====+==============+====================+===============+
@@ -2013,9 +2013,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
 
 
 
-Bormann                   Expires 2 April 2027                 [Page 36]
+Bormann                    Expires 4 May 2027                  [Page 36]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
       |  Truncation or rounding semantics imply performing changes at
@@ -2069,9 +2069,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
 
 
 
-Bormann                   Expires 2 April 2027                 [Page 37]
+Bormann                    Expires 4 May 2027                  [Page 37]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
    At the same position, encoding indicators for specifying the size of
@@ -2125,9 +2125,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
 
 
 
-Bormann                   Expires 2 April 2027                 [Page 38]
+Bormann                    Expires 4 May 2027                  [Page 38]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 5.1.  Overall ABNF Definition for Concise Diagnostic Notation
@@ -2181,9 +2181,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
 
 
 
-Bormann                   Expires 2 April 2027                 [Page 39]
+Bormann                    Expires 4 May 2027                  [Page 39]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
    simple          = %s"false"
@@ -2237,9 +2237,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
 
 
 
-Bormann                   Expires 2 April 2027                 [Page 40]
+Bormann                    Expires 4 May 2027                  [Page 40]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
    ends-in-star    = *non-star 1*"*"
@@ -2293,9 +2293,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
 
 
 
-Bormann                   Expires 2 April 2027                 [Page 41]
+Bormann                    Expires 4 May 2027                  [Page 41]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
                    / two-surrogate
@@ -2349,9 +2349,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
 
 
 
-Bormann                   Expires 2 April 2027                 [Page 42]
+Bormann                    Expires 4 May 2027                  [Page 42]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
    lcalpha         = %x61-7A ; a-z
@@ -2362,17 +2362,14 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
    wordchar        = "_" / ALPHA / DIGIT ; [_a-z0-9A-Z]
    NONASCII        = %x80-D7FF / %xE000-10FFFF
 
-                  Figure 1: Overall ABNF Definition of CDN
+                  Figure 3: Overall ABNF Definition of CDN
+
+   Any input that matches "//" in eol-comment raises an error.
 
    While an ABNF grammar defines the set of character strings that are
    considered to be valid CDN by this ABNF, the mapping of these
    character strings into the generic data model of CBOR is not always
    obvious.
-
-
-   // Further information can be moved up to Section 2 by splitting it
-   // up into information specific to the ABNF grammar and general
-   // information.
 
    The following additional items should help in the interpretation:
 
@@ -2385,67 +2382,89 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
        repertoire used for CDN source text and, in particular, the
        special handling of newline characters in the source.
 
-   3.  decnumber stands for an integer in the usual decimal notation,
-       unless at least one of the optional parts starting with "." and
-       "e" are present, in which case it stands for a floating point
-       value in the usual decimal notation.  Note that the grammar
-       allows 3. for 3.0 and .3 for 0.3 (also for hexadecimal floating
-       point below); implementers are advised that some platform numeric
-       parsers accept only a subset of the floating point syntax in this
-       document and may require some preprocessing to use here.
+   3.  Numbers:
 
-   4.  hexint, octint, and binint stand for an integer in the usual base
-       16/hexadecimal ("0x"), base 8/octal ("0o"), or base 2/binary
-       ("0b") notation.  hexfloat stands for a floating point number in
-       the usual hexadecimal notation (which uses a mantissa in
-       hexadecimal and an exponent in decimal notation, see
-       Section 5.12.3 of [IEEE754], Section 6.4.4.3 of [C], or
-       Section 5.13.4 of [Cplusplus]; floating-suffix/floating-point-
-       suffix from the latter two is not used here).
+       Any number that starts with a "+" sign (rule sign) raises an
+       error.
+
+       i.    decnumber stands for an integer in the usual decimal
+             notation, unless at least one of the optional parts
+             starting with "." and "e" are present, in which case it
+             stands for a floating point value in the usual decimal
+             notation.  Note that the grammar allows 3. for 3.0 and .3
+             for 0.3 (also for hexadecimal floating point below);
+             implementers are advised that some platform numeric parsers
+             accept only a subset of the floating point syntax in this
+             document and may require some preprocessing to use here.
+
+       ii.   hexint, octint, and binint stand for an integer in the
+             usual base 16/hexadecimal ("0x"), base 8/octal ("0o"), or
+             base 2/binary ("0b") notation.  hexfloat stands for a
+             floating point number in the usual hexadecimal notation
+             (which uses a mantissa in hexadecimal and an exponent in
 
 
 
-Bormann                   Expires 2 April 2027                 [Page 43]
+Bormann                    Expires 4 May 2027                  [Page 43]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
-   5.  For hexint, octint, binint, and when decnumber stands for an
-       integer, the corresponding CBOR data item is represented using
-       major type 0 or 1 if possible, or using tag 2 or 3 if not.  In
-       the latter case, this specification does not define any encoding
-       indicators that apply.  If fine control over encoding is desired,
-       this can be expressed by being explicit about the representation
-       as a tag: E.g., 987654321098765432310, which is equivalent to
-       2(h'35 8a 75 04 38 f3 80 f5 f6') in its Preferred Serialization,
-       might be written as 2_3(h'00 00 00 35 8a 75 04 38 f3 80 f5 f6'_1)
-       if leading zeros need to be added during serialization to obtain
-       specific sizes for tag head, byte string head, and the overall
-       byte string.
+             decimal notation, see Section 5.12.3 of [IEEE754],
+             Section 6.4.4.3 of [C], or Section 5.13.4 of [Cplusplus];
+             floating-suffix/floating-point-suffix from the latter two
+             is not used here).
 
-       When decnumber stands for a floating point value, and for
-       hexfloat and nonfin, a floating point data item with major type 7
-       is used; diagnostic implementations employ Preferred
-       Serialization unless the item was modified by an encoding
-       indicator, which then needs to be _1, _2, or _3.  For this, the
-       number range needs to fit into an [IEEE754] binary64 (or the size
-       corresponding to the encoding indicator), and the precision will
-       be adjusted to binary64 before further applying Preferred
-       Serialization (or to the size corresponding to the encoding
-       indicator).  Tag 4/5 representations are not generated in these
-       cases.  Future app-prefixes could be defined to allow more
-       control for obtaining a tag 4/5 representation directly from a
-       hex or decimal floating point literal.
+       iii.  For hexint, octint, binint, and when decnumber stands for
+             an integer, the corresponding CBOR data item is represented
+             using major type 0 or 1 if possible, or using tag 2 or 3 if
+             not.  In the latter case, this specification does not
+             define any encoding indicators that apply.  If fine control
+             over encoding is desired, this can be expressed by being
+             explicit about the representation as a tag: E.g.,
+             987654321098765432310, which is equivalent to 2(h'35 8a 75
+             04 38 f3 80 f5 f6') in its Preferred Serialization, might
+             be written as 2_3(h'00 00 00 35 8a 75 04 38 f3 80 f5 f6'_1)
+             if leading zeros need to be added during serialization to
+             obtain specific sizes for tag head, byte string head, and
+             the overall byte string.
 
-   6.  spec stands for an encoding indicator.  See Section 4 for
+       iv.   When decnumber stands for a floating point value, and for
+             hexfloat and nonfin, a floating point data item with major
+             type 7 is used; diagnostic implementations employ Preferred
+             Serialization unless the item was modified by an encoding
+             indicator, which then needs to be _1, _2, or _3.  For this,
+             the number range needs to fit into an [IEEE754] binary64
+             (or the size corresponding to the encoding indicator), and
+             the precision will be adjusted to binary64 before further
+             applying Preferred Serialization (or to the size
+             corresponding to the encoding indicator).  Tag 4/5
+             representations are not generated in these cases.  Future
+             app-prefixes could be defined to allow more control for
+             obtaining a tag 4/5 representation directly from a hex or
+             decimal floating point literal.
+
+   4.  spec stands for an encoding indicator.  See Section 4 for
        details.
 
-   7.  The ABNF grammar for raw strings is lenient; a parser needs to
+   5.  The ABNF grammar for raw strings is lenient; a parser needs to
        implement the ABNF comments on alikerawdelim and shortrawdelim as
-       well.  shortrawdelim only matches sequences of backquotes that
-       are shorter than startrawdelim.  alikerawdelim only matches
-       sequences of backquotes that are exactly as long as
-       startrawdelim.
+       well.
+
+       Any input that matches a startrawdelim of more than 8 characters
+       raises an error.
+
+       shortrawdelim only matches sequences of backquotes that are
+       shorter than startrawdelim. alikerawdelim only matches sequences
+       of backquotes that are exactly as long as startrawdelim.
+
+
+
+
+Bormann                    Expires 4 May 2027                  [Page 44]
+
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+
 
      |  In a PEG parser that implements predicates, these matching
      |  rules can for instance be implemented as follows:
@@ -2454,18 +2473,6 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
      |   shortrawdelim = rawdelim&{|(rd)|rd.text_value.length < @rdlen}
      |   alikerawdelim = rawdelim&{|(rd)|rd.text_value.length == @rdlen}
 
-
-
-
-
-
-
-
-Bormann                   Expires 2 April 2027                 [Page 44]
-
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
-
-
 5.2.  ABNF Definitions for App-Extension Content
 
    This subsection provides ABNF definitions for the content of prefixed
@@ -2473,7 +2480,7 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
    applicable.  These grammars describe the _decoded_ content of the
    single-quoted or raw string components that combine with prefixes to
    form prefixed literals.  Each of these may integrate ABNF rules
-   defined in Figure 1, which are not always repeated here.
+   defined in Figure 3, which are not always repeated here.
 
    Table 8 summarizes the app-prefix values defined in this document.
 
@@ -2507,6 +2514,14 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
        +------------+---------------------------+-----------------+
        | hash       | string (usually used with | byte string     |
        |            | sequences)                |                 |
+
+
+
+Bormann                    Expires 4 May 2027                  [Page 45]
+
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+
+
        +------------+---------------------------+-----------------+
        | HASH       | (not used)                |                 |
        +------------+---------------------------+-----------------+
@@ -2514,14 +2529,6 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
        |            | with sequences)           |                 |
        +------------+---------------------------+-----------------+
        | T1         | (not used)                |                 |
-
-
-
-Bormann                   Expires 2 April 2027                 [Page 45]
-
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
-
-
        +------------+---------------------------+-----------------+
        | b1         | strings (usually used     | byte string     |
        |            | with sequences)           |                 |
@@ -2542,7 +2549,7 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
    want to use these implementation libraries instead of using the
    grammars that are provided here as a reference.
 
-   For convenience, the common definitions in Figure 2 are not repeated
+   For convenience, the common definitions in Figure 4 are not repeated
    in the below ABNF grammars.
 
    ALPHA           = %x41-5a / %x61-7a
@@ -2554,29 +2561,31 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
    non-lf          = %x20-7f / NONASCII
    NONASCII        = %x80-D7FF / %xE000-10FFFF
 
-         Figure 2: Common Rules Used in app-extension ABNF grammars
+         Figure 4: Common Rules Used in app-extension ABNF grammars
+
+
+
+
+
+
+
+
+
+
+
+Bormann                    Expires 4 May 2027                  [Page 46]
+
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+
 
 5.2.1.  h: ABNF Definition of Hexadecimal representation of a byte
         string
 
    The syntax of the content of byte strings represented in hex, such as
    h'', h'0815', or h'/head/ 63 /contents/ 66 6f 6f' (another
-   representation of << "foo" >>), is described by the ABNF in Figure 3.
+   representation of << "foo" >>), is described by the ABNF in Figure 5.
    This syntax accommodates both lowercase and uppercase hex digits, as
    well as blank space (including comments) around each hex digit.
-
-
-
-
-
-
-
-
-
-Bormann                   Expires 2 April 2027                 [Page 46]
-
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
-
 
    app-string-h    = S *(HEXDIG S HEXDIG S / ellipsis S)
                      [eol-comment *non-lf]
@@ -2593,8 +2602,11 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
                           *(non-slash-star ends-in-star) "/"
                    / eol-comment *non-lf %x0A
 
-     Figure 3: ABNF Definition of Hexadecimal Representation of a Byte
+     Figure 5: ABNF Definition of Hexadecimal Representation of a Byte
                                    String
+
+   Any input that matches "//" in eol-comment and/or ends-in-star in
+   comment raises an error.
 
       |  The comment syntax provided inside the hex string is intended
       |  to mimic the overall syntax for comments in CDN (Section 2.1).
@@ -2613,26 +2625,20 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
 5.2.2.  b64: ABNF Definition of Base64 representation of a byte string
 
    The syntax of the content of byte strings represented in base64 is
-   described by the ABNF in Figure 4.
+   described by the ABNF in Figure 6.
+
+
+
+Bormann                    Expires 4 May 2027                  [Page 47]
+
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+
 
    This syntax allows both the classic (Section 4 of [RFC4648]) and the
    URL-safe (Section 5 of [RFC4648]) alphabet to be used.  It
    accommodates, but does not require base64 padding.  Note that
    inclusion of classic base64 makes it impossible to have comments
    based on slash characters in b64, as "/" is valid base64-classic.
-
-
-
-
-
-
-
-
-
-Bormann                   Expires 2 April 2027                 [Page 47]
-
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
-
 
    app-string-b64  = B *(4(b64dig B))
                      [b64dig B b64dig B ["=" B "=" / b64dig B ["="]] B]
@@ -2641,12 +2647,12 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
    B               = *lblank *(comment *lblank)
    comment         = "#" *non-lf %x0A
 
-    Figure 4: ABNF definition of Base64 Representation of a Byte String
+    Figure 6: ABNF definition of Base64 Representation of a Byte String
 
 5.2.3.  dt: ABNF Definition of RFC 3339 Representation of a Date/Time
 
    The syntax of the content of dt literals can be described by the ABNF
-   for date-time in Figure 5.  This is derived from [RFC3339] as
+   for date-time in Figure 7.  This is derived from [RFC3339] as
    summarized in Section 3 of [RFC9165].
 
    app-string-dt   = date-time
@@ -2670,25 +2676,25 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
 
    date-time       = full-date "T" full-time
 
-     Figure 5: ABNF Definition of RFC3339 Representation of a Date/Time
+     Figure 7: ABNF Definition of RFC3339 Representation of a Date/Time
+
+
+
+
+
+
+
+
+Bormann                    Expires 4 May 2027                  [Page 48]
+
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+
 
 5.2.4.  ip: ABNF Definition of Textual Representation of an IP Address
 
    The syntax of the content of ip literals can be described by the ABNF
    for IPv4address and IPv6address in Section 3.2.2 of [RFC3986], as
-   included in slightly updated form in Figure 6.
-
-
-
-
-
-
-
-
-Bormann                   Expires 2 April 2027                 [Page 48]
-
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
-
+   included in slightly updated form in Figure 8.
 
    app-string-ip = IPaddress ["/" uint]
 
@@ -2719,7 +2725,7 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
    DIGIT1        = %x31-39 ; 1-9
    uint          = "0" / DIGIT1 *DIGIT
 
-    Figure 6: ABNF Definition of Textual Representation of an IP Address
+    Figure 8: ABNF Definition of Textual Representation of an IP Address
 
 5.3.  ABNF Definitions for Integrated Extension Parsers
 
@@ -2728,28 +2734,33 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
    main parser, handling both the string literal syntax (e.g., escapes
    such as \' and \\) and the syntax of the extension content in one go.
 
+
+
+
+
+
+
+
+Bormann                    Expires 4 May 2027                  [Page 49]
+
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+
+
    For app-extensions that only use printable ASCII characters (from
    U+0020 to U+007E) minus single-quote ' and backslash \, the ABNF such
    as that given in Section 5.2 can be directly used as an integrated
    parser, after adding some glue ABNF.  For instance, for app-string-
    dt, add an alternative to prefixed that points to a rule for prefixed
-   single-quoted string literals (Figure 7).
+   single-quoted string literals (Figure 9).
 
    prefixed        = sq-app-string-dt /
                      prefix (sqstr / rawstring / embedded)
    sq-app-string-dt = (%s"dt'"/%s"DT'") app-string-dt "'"
 
-
-
-Bormann                   Expires 2 April 2027                 [Page 49]
-
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
-
-
-                Figure 7: Glue ABNF for Integrated DT Parser
+                Figure 9: Glue ABNF for Integrated DT Parser
 
    To facilitate writing integrated ABNF for more complex prefixed
-   string literals, the ABNF definitions in Figure 8 may be useful and
+   string literals, the ABNF definitions in Figure 10 may be useful and
    are used in the rest of this section.
 
    i-HT =        %s"\t" / %s"\u" ("0009" / "{" *("0") "9}")
@@ -2777,16 +2788,23 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
    ; 00xx - ASCII + 007F
    TWOHEX1  = ("8"/"9" / HEXDIGA) HEXDIG / "7F"
 
-     Figure 8: ABNF Definitions Useful for Integrated Extension Parsers
+    Figure 10: ABNF Definitions Useful for Integrated Extension Parsers
 
    Similarly, for integrated parsers for prefixed literals built from
-   raw strings, the ABNF definitions in Figure 9 can be useful.
+   raw strings, the ABNF definitions in Figure 11 can be useful.
    alikerawdelim only matches sequences of backquotes that are exactly
    as long as a previous startrawdelim.
 
+
+
+Bormann                    Expires 4 May 2027                  [Page 50]
+
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+
+
    r-non-lf = %x0D / %x20-5f / %x61-7f / NONASCII / shortrawdelim
 
-        Figure 9: ABNF Definitions Useful for Raw String Integrated
+        Figure 11: ABNF Definitions Useful for Raw String Integrated
                              Extension Parsers
 
    Four subsections with ABNF for integrated parsers follow, a pair for
@@ -2794,14 +2812,6 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
    for a new app-extension to supply ABNF for an integrated parser (or
    any ABNF at all!), in particular if the parsing function is likely to
    be fulfilled by a platform library.  If ABNF for the content of a
-
-
-
-Bormann                   Expires 2 April 2027                 [Page 50]
-
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
-
-
    single-quoted string is available in an app-extension specification,
    ABNF for an integrated parser can be written as a separate activity
    or also automatically derived (see also [CDN-WIKI], where more
@@ -2810,8 +2820,8 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
 
 5.3.1.  h'': ABNF Definition of Integrated Parser
 
-   With glue ABNF similar to that in Figure 7 and common definitions in
-   Figures 2 and 8, ABNF such as that shown in Figure 10 can be used as
+   With glue ABNF similar to that in Figure 9 and common definitions in
+   Figures 4 and 10, ABNF such as that shown in Figure 12 can be used as
    an integrated parser for h prefixed single-quote strings.
 
    sq-app-string-h = %s"h'" s-app-string-h "'"
@@ -2831,12 +2841,27 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
                     *(h-non-slash-star h-ends-in-star) "/"
              / eol-comment *i-non-lf i-LF
 
-            Figure 10: ABNF Definition for Integrated Hex Parser
+            Figure 12: ABNF Definition for Integrated Hex Parser
+
+   Any input that matches "//" in eol-comment and/or h-ends-in-star in
+   h-comment raises an error.
+
+
+
+
+
+
+
+
+Bormann                    Expires 4 May 2027                  [Page 51]
+
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+
 
 5.3.2.  b64'': ABNF Definition of Integrated Parser
 
-   With glue ABNF similar to that in Figure 7 and common definitions in
-   Figures 2 and 8, ABNF such as that shown in Figure 11 can be used as
+   With glue ABNF similar to that in Figure 9 and common definitions in
+   Figures 4 and 10, ABNF such as that shown in Figure 13 can be used as
    an integrated parser for b64 prefixed single-quote strings.
 
    sq-app-string-b64 = %s"b64'" s-app-string-b64 "'"
@@ -2848,21 +2873,13 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
    b64-S           = *i-blank *(b64-comment *i-blank)
    b64-comment     = "#" *i-non-lf %x0A
 
-          Figure 11: ABNF Definition for Integrated Base64 Parser
-
-
-
-
-Bormann                   Expires 2 April 2027                 [Page 51]
-
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
-
+          Figure 13: ABNF Definition for Integrated Base64 Parser
 
 5.3.3.  h``: ABNF Definition of Integrated Parser
 
-   With glue ABNF similar to that in Figure 7 and common definitions in
-   Figures 2, 8 and 9, ABNF such as that shown in Figure 12 can be used
-   as an integrated parser for h prefixed raw strings.
+   With glue ABNF similar to that in Figure 9 and common definitions in
+   Figures 4, 10 and 11, ABNF such as that shown in Figure 14 can be
+   used as an integrated parser for h prefixed raw strings.
 
    raw-app-string-h = %s"h" startrawdelim r-app-string-h
    r-app-string-h = rh-S *(HEXDIG rh-S HEXDIG rh-S / ellipsis rh-S)
@@ -2878,14 +2895,24 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
                      *(rh-non-slash-star rh-ends-in-star) "/"
               / eol-comment *r-non-lf %x0A
 
-      Figure 12: ABNF Definition for Integrated Raw String Hex Parser
+      Figure 14: ABNF Definition for Integrated Raw String Hex Parser
+
+   Any input that matches "//" in eol-comment and/or rh-ends-in-star in
+   rh-comment raises an error.
 
 5.3.4.  b64``: ABNF Definition of Integrated Parser
 
-   With glue ABNF similar to that in Figure 7, common definitions in
-   Figures 2, 8 and 9 as well as the rule b64dig from Figure 11, ABNF
-   such as that shown in Figure 13 can be used as an integrated parser
+   With glue ABNF similar to that in Figure 9, common definitions in
+   Figures 4, 10 and 11 as well as the rule b64dig from Figure 13, ABNF
+   such as that shown in Figure 15 can be used as an integrated parser
    for b64 prefixed raw strings.
+
+
+
+Bormann                    Expires 4 May 2027                  [Page 52]
+
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+
 
    raw-app-string-b64 = %s"b64" startrawdelim r-app-string-b64
    r-app-string-b64  = rb64-S *(4(b64dig rb64-S))
@@ -2895,7 +2922,7 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
    rb64-S           = *lblank *(rb64-comment *lblank)
    rb64-comment     = "#" *r-non-lf %x0A
 
-     Figure 13: ABNF Definition for Integrated Raw String Base64 Parser
+     Figure 15: ABNF Definition for Integrated Raw String Base64 Parser
 
 6.  IANA Considerations
 
@@ -2903,16 +2930,6 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
    // RFC Editor: please replace RFC-XXXX with the RFC number of this
    // RFC, [IANA.concise-diagnostic-notation] with a reference to the
    // new registry group, and remove this note.
-
-
-
-
-
-
-Bormann                   Expires 2 April 2027                 [Page 52]
-
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
-
 
 6.1.  Concise Diagnostic Notation App-extension Identifiers Registry
 
@@ -2945,6 +2962,14 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
       a brief description
 
    Change Controller:
+
+
+
+Bormann                    Expires 4 May 2027                  [Page 53]
+
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+
+
       (see Section 2.3 of RFC 8126 [BCP26])
 
    Reference:
@@ -2953,22 +2978,6 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
 
    The initial content of the registry is shown in Table 9; all initial
    entries have the Change Controller "IETF".
-
-
-
-
-
-
-
-
-
-
-
-
-Bormann                   Expires 2 April 2027                 [Page 53]
-
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
-
 
    +==========================+===========================+===========+
    | app-extension identifier | Description               | Reference |
@@ -3006,6 +3015,17 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
 
       Table 9: Initial Content of app-extension Identifier Registry
 
+
+
+
+
+
+
+Bormann                    Expires 4 May 2027                  [Page 54]
+
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+
+
 6.2.  Media Type
 
    IANA is requested to add the following Media-Type to the "Media
@@ -3018,13 +3038,6 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
             +------+-----------------+-----------------------+
 
                  Table 10: New Media Type application/cdn
-
-
-
-Bormann                   Expires 2 April 2027                 [Page 54]
-
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
-
 
    Type name:  application
    Subtype name:  cdn
@@ -3062,25 +3075,19 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
    Author/Change controller:  IETF
    Provisional registration:  no
 
+
+
+Bormann                    Expires 4 May 2027                  [Page 55]
+
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+
+
 6.3.  Content-Format
 
    IANA is requested to register a Content-Format number in the "CoAP
    Content-Formats" sub-registry, within the "Constrained RESTful
    Environments (CoRE) Parameters" Registry [IANA.core-parameters], as
    follows:
-
-
-
-
-
-
-
-
-
-Bormann                   Expires 2 April 2027                 [Page 55]
-
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
-
 
           +=================+================+======+===========+
           | Content-Type    | Content Coding | ID   | Reference |
@@ -3120,6 +3127,17 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
    onerous by combining it with a mechanism for supplying any parameters
    that control such an extension.)
 
+
+
+
+
+
+
+Bormann                    Expires 4 May 2027                  [Page 56]
+
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+
+
    Tools that process app-extensions need to be configured out of band
    to enable processing each specific app-extension only if that is
    desired.  An allowlist built out of the mandatory-to-implement
@@ -3128,15 +3146,6 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
 8.  References
 
 8.1.  Normative References
-
-
-
-
-
-Bormann                   Expires 2 April 2027                 [Page 56]
-
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
-
 
    [BCP14]    Best Current Practice 14,
               <https://www.rfc-editor.org/info/bcp14>.
@@ -3177,6 +3186,14 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
               <https://www.iso.org/standard/83626.html>.  The standard
               is widely known as C++23.  Its technical content is also
               available via https://open-
+
+
+
+Bormann                    Expires 4 May 2027                  [Page 57]
+
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+
+
               std.org/jtc1/sc22/wg21/docs/papers/2023/n4950.pdf
               (https://open-std.org/jtc1/sc22/wg21/docs/papers/2023/
               n4950.pdf).
@@ -3185,14 +3202,6 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
               IANA, "Constrained RESTful Environments (CoRE)
               Parameters",
               <https://www.iana.org/assignments/core-parameters>.
-
-
-
-
-Bormann                   Expires 2 April 2027                 [Page 57]
-
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
-
 
    [IANA.cose]
               IANA, "CBOR Object Signing and Encryption (COSE)",
@@ -3216,7 +3225,7 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
               <https://www.rfc-editor.org/rfc/rfc3986>.
 
    [RFC7405]  Kyzivat, P., "Case-Sensitive String Support in ABNF",
-              RFC 7405, DOI 10.17487/RFC7405, December 2014,
+              STD 68, RFC 7405, DOI 10.17487/RFC7405, December 2014,
               <https://www.rfc-editor.org/rfc/rfc7405>.
 
    [RFC8742]  Bormann, C., "Concise Binary Object Representation (CBOR)
@@ -3233,6 +3242,14 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
               DOI 10.17487/RFC9485, October 2023,
               <https://www.rfc-editor.org/rfc/rfc9485>.
 
+
+
+
+Bormann                    Expires 4 May 2027                  [Page 58]
+
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+
+
    [STD63]    Internet Standard 63,
               <https://www.rfc-editor.org/info/std63>.
               At the time of writing, this STD comprises the following:
@@ -3240,15 +3257,6 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
               Yergeau, F., "UTF-8, a transformation format of ISO
               10646", STD 63, RFC 3629, DOI 10.17487/RFC3629, November
               2003, <https://www.rfc-editor.org/info/rfc3629>.
-
-
-
-
-
-Bormann                   Expires 2 April 2027                 [Page 58]
-
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
-
 
    [STD68]    Internet Standard 68,
               <https://www.rfc-editor.org/info/std68>.
@@ -3286,25 +3294,24 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
               2026, <https://datatracker.ietf.org/doc/html/draft-
               bormann-cbor-numbers-03>.
 
+
+
+
+
+
+
+
+Bormann                    Expires 4 May 2027                  [Page 59]
+
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+
+
    [I-D.bormann-t2trg-deref-id]
               Bormann, C. and C. Amsüss, "The "dereferenceable
               identifier" pattern", Work in Progress, Internet-Draft,
               draft-bormann-t2trg-deref-id-07, 24 February 2026,
               <https://datatracker.ietf.org/doc/html/draft-bormann-
               t2trg-deref-id-07>.
-
-
-
-
-
-
-
-
-
-Bormann                   Expires 2 April 2027                 [Page 59]
-
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
-
 
    [I-D.ietf-cbor-edn-e-ref]
               Bormann, C., "External References to Values in CBOR
@@ -3345,6 +3352,16 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
               RFC 9512, DOI 10.17487/RFC9512, February 2024,
               <https://www.rfc-editor.org/rfc/rfc9512>.
 
+
+
+
+
+
+Bormann                    Expires 4 May 2027                  [Page 60]
+
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+
+
    [RFC9682]  Bormann, C., "Updates to the Concise Data Definition
               Language (CDDL) Grammar", RFC 9682, DOI 10.17487/RFC9682,
               November 2024, <https://www.rfc-editor.org/rfc/rfc9682>.
@@ -3353,14 +3370,6 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
               Additional Control Operators for the Conversion and
               Processing of Text", RFC 9741, DOI 10.17487/RFC9741, March
               2025, <https://www.rfc-editor.org/rfc/rfc9741>.
-
-
-
-
-Bormann                   Expires 2 April 2027                 [Page 60]
-
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
-
 
    [STD90]    Internet Standard 90,
               <https://www.rfc-editor.org/info/std90>.
@@ -3402,6 +3411,13 @@ Appendix A.  CDN and CDDL
 
    *  CDDL syntax is inspired by ABNF's syntax [STD68].
 
+
+
+Bormann                    Expires 4 May 2027                  [Page 61]
+
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+
+
    For engineers that are using both CDN and CDDL, it is easy to write
    "CDDLisms" or "CDNisms" into their drafts that are meant to be in the
    other language.  (This is one more of the many motivations to always
@@ -3409,22 +3425,12 @@ Appendix A.  CDN and CDDL
 
    Important differences include:
 
-
-
-
-
-Bormann                   Expires 2 April 2027                 [Page 61]
-
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
-
-
    *  Comment syntax.  CDDL inherits ABNF's semicolon-delimited end of
       line characters, while CDN finds nothing in JSON that could be
       inherited here.  Inspired by JavaScript, CDN simplifies
       JavaScript's copy of the original C comment syntax to be delimited
       by single slashes (where line breaks are not of interest); it also
-      adds traditional C-style inline comments (/* ... */) and end-of-
-      line comments that start with # or //.
+      adds end-of-line comments that start with #.
 
       CDN:
          { / alg / 1: -7 / ECDSA 256 / }
@@ -3458,29 +3464,31 @@ Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
 
 List of Figures
 
-   Figure 1:  Overall ABNF Definition of CDN
-   Figure 2:  Common Rules Used in app-extension ABNF grammars
-   Figure 3:  ABNF Definition of Hexadecimal Representation of a Byte
-              String
-   Figure 4:  ABNF definition of Base64 Representation of a Byte String
-   Figure 5:  ABNF Definition of RFC3339 Representation of a Date/Time
-   Figure 6:  ABNF Definition of Textual Representation of an IP Address
-   Figure 7:  Glue ABNF for Integrated DT Parser
+   Figure 1:  C-Style Inline Comment with a Slash
+   Figure 2:  Traditional Inline Comment Working Around a Slash
 
 
 
-Bormann                   Expires 2 April 2027                 [Page 62]
+Bormann                    Expires 4 May 2027                  [Page 62]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)     September 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
-   Figure 8:  ABNF Definitions Useful for Integrated Extension Parsers
-   Figure 9:  ABNF Definitions Useful for Raw String Integrated
+   Figure 3:  Overall ABNF Definition of CDN
+   Figure 4:  Common Rules Used in app-extension ABNF grammars
+   Figure 5:  ABNF Definition of Hexadecimal Representation of a Byte
+              String
+   Figure 6:  ABNF definition of Base64 Representation of a Byte String
+   Figure 7:  ABNF Definition of RFC3339 Representation of a Date/Time
+   Figure 8:  ABNF Definition of Textual Representation of an IP Address
+   Figure 9:  Glue ABNF for Integrated DT Parser
+   Figure 10:  ABNF Definitions Useful for Integrated Extension Parsers
+   Figure 11:  ABNF Definitions Useful for Raw String Integrated
               Extension Parsers
-   Figure 10:  ABNF Definition for Integrated Hex Parser
-   Figure 11:  ABNF Definition for Integrated Base64 Parser
-   Figure 12:  ABNF Definition for Integrated Raw String Hex Parser
-   Figure 13:  ABNF Definition for Integrated Raw String Base64 Parser
+   Figure 12:  ABNF Definition for Integrated Hex Parser
+   Figure 13:  ABNF Definition for Integrated Base64 Parser
+   Figure 14:  ABNF Definition for Integrated Raw String Hex Parser
+   Figure 15:  ABNF Definition for Integrated Raw String Base64 Parser
 
 List of Tables
 
@@ -3517,12 +3525,4 @@ Author's Address
 
 
 
-
-
-
-
-
-
-
-
-Bormann                   Expires 2 April 2027                 [Page 63]
+Bormann                    Expires 4 May 2027                  [Page 63]
