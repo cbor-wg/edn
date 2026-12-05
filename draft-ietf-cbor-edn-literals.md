@@ -38,8 +38,8 @@ normative:
   STD94: cbor
   RFC8742: seq
   STD68: abnf
+  # includes   RFC7405 now
   STD63: utf8
-  RFC7405: abnfcs
   RFC3339: datetime
   RFC3986: uri
   RFC9164: iptag
@@ -254,7 +254,7 @@ An informational comparison of CDN with CDDL follows in
 ## Terminology and Conventions {#terminology}
 
 The term "ABNF" in this document refers to the
-language defined in {{-abnf}} as extended in {{-abnfcs}}, where the
+language defined in {{-abnf}}, where the
 "characters" of {{Section 2.3 of RFC5234@-abnf}} are Unicode scalar
 values.
 Where names for ABNF rules are used in the text, they are shown in
@@ -1592,7 +1592,7 @@ encoding can be found in the context of explanations in
 |  0 | `1_1`<br>`0x4711_3`       | 190001<br>1b0000000000004711     | 01<br>194711         |
 |  1 | `-1_1`                 | 390000                        | 20                |
 |  2 | `'A'_1`                | 59000141                      | 4141              |
-|  3 | `"A"_1`                | 79000161                      | 6161              |
+|  3 | `"A"_1`                | 79000141                      | 6141              |
 |  4 | `[_1 "bar"]`           | 99000163626172                | 8163626172        |
 |  5 | `{_1 "bar": 1}`        | b900016362617201              | a16362617201      |
 |  6 | `1_1(4711)`            | d90001191267                  | c1191267          |
@@ -1713,8 +1713,7 @@ CDN documents should instead use the `ilbs`/`ilts` app-extensions
 ABNF Definitions {#grammars}
 ================
 
-This section collects grammars in ABNF form ({{-abnf}} as extended in
-{{-abnfcs}}) that serve to define the syntax of CDN and some
+This section collects grammars in ABNF form ({{-abnf}} that serve to define the syntax of CDN and some
 prefixed literals.
 
 {:aside}
