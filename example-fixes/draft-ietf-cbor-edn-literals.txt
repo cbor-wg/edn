@@ -4,9 +4,9 @@
 
 Network Working Group                                         C. Bormann
 Internet-Draft                                    Universität Bremen TZI
-Updates: 8610, 8949 (if approved)                        31 October 2026
+Updates: 8610, 8949 (if approved)                        5 December 2026
 Intended status: Standards Track                                        
-Expires: 4 May 2027
+Expires: 8 June 2027
 
 
                    Concise Diagnostic Notation (CDN)
@@ -53,9 +53,9 @@ About This Document
 
 
 
-Bormann                    Expires 4 May 2027                   [Page 1]
+Bormann                    Expires 8 June 2027                  [Page 1]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
 Status of This Memo
@@ -73,7 +73,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 4 May 2027.
+   This Internet-Draft will expire on 8 June 2027.
 
 Copyright Notice
 
@@ -109,9 +109,9 @@ Table of Contents
 
 
 
-Bormann                    Expires 4 May 2027                   [Page 2]
+Bormann                    Expires 8 June 2027                  [Page 2]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
        2.3.2.  Single-Quoted String Literals . . . . . . . . . . . .  18
@@ -165,9 +165,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                   [Page 3]
+Bormann                    Expires 8 June 2027                  [Page 3]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
      8.2.  Informative References  . . . . . . . . . . . . . . . . .  59
@@ -221,9 +221,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                   [Page 4]
+Bormann                    Expires 8 June 2027                  [Page 4]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
    It also specifies a registry-based extension point for the diagnostic
@@ -277,9 +277,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                   [Page 5]
+Bormann                    Expires 8 June 2027                  [Page 5]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
 1.1.  Structure of This Document
@@ -299,12 +299,12 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 1.2.  Terminology and Conventions
 
    The term "ABNF" in this document refers to the language defined in
-   [STD68] as extended in [RFC7405], where the "characters" of
-   Section 2.3 of RFC 5234 [STD68] are Unicode scalar values.  Where
-   names for ABNF rules are used in the text, they are shown in
-   typewriter font (not distinguishable in the plaintext rendition of
-   this document).  Brief snippets of grammar may also be given in the
-   text as I-Regexp regular expressions [RFC9485].
+   [STD68], where the "characters" of Section 2.3 of RFC 5234 [STD68]
+   are Unicode scalar values.  Where names for ABNF rules are used in
+   the text, they are shown in typewriter font (not distinguishable in
+   the plaintext rendition of this document).  Brief snippets of grammar
+   may also be given in the text as I-Regexp regular expressions
+   [RFC9485].
 
    The term "CDDL" (Concise Data Definition Language) refers to the data
    definition language defined in [RFC8610] and its registered
@@ -333,9 +333,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                   [Page 6]
+Bormann                    Expires 8 June 2027                  [Page 6]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
    The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
@@ -389,9 +389,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                   [Page 7]
+Bormann                    Expires 8 June 2027                  [Page 7]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
 1.3.3.  Basic Output Format
@@ -445,9 +445,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                   [Page 8]
+Bormann                    Expires 8 June 2027                  [Page 8]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
    originally introduced under more permissive conditions.  With CDN now
@@ -501,9 +501,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                   [Page 9]
+Bormann                    Expires 8 June 2027                  [Page 9]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
    To deal with this variability in platform presentation of newlines,
@@ -557,9 +557,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 10]
+Bormann                    Expires 8 June 2027                 [Page 10]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
    implementation enables such usage only explicitly by configuration
@@ -613,9 +613,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 11]
+Bormann                    Expires 8 June 2027                 [Page 11]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
    /grasp-message/ [/M_DISCOVERY/ 1, /session-id/ 10584416,
@@ -669,9 +669,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 12]
+Bormann                    Expires 8 June 2027                 [Page 12]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
 2.1.1.  Discussion
@@ -725,9 +725,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 13]
+Bormann                    Expires 8 June 2027                 [Page 13]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
 2.2.  Numbers
@@ -781,9 +781,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 14]
+Bormann                    Expires 8 June 2027                 [Page 14]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
       +========================================+===================+
@@ -837,9 +837,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 15]
+Bormann                    Expires 8 June 2027                 [Page 15]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
       |           +========================+=====================+
@@ -893,9 +893,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 16]
+Bormann                    Expires 8 June 2027                 [Page 16]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
 2.3.  Strings
@@ -949,9 +949,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 17]
+Bormann                    Expires 8 June 2027                 [Page 17]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
    "D\u{6f}mino's \u{1F073} + \u{2318}"   # \u{}-escape 3 chars
@@ -1005,9 +1005,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 18]
+Bormann                    Expires 8 June 2027                 [Page 18]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
    Prefixed string literals (whether single-quoted after the prefix or a
@@ -1061,9 +1061,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 19]
+Bormann                    Expires 8 June 2027                 [Page 19]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
    *  raw strings could not be used for empty string data items, which
@@ -1117,9 +1117,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 20]
+Bormann                    Expires 8 June 2027                 [Page 20]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
    (The examples given here are minimal in that they show how the
@@ -1173,9 +1173,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 21]
+Bormann                    Expires 8 June 2027                 [Page 21]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
 2.3.5.  Validity of Text Strings
@@ -1229,9 +1229,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 22]
+Bormann                    Expires 8 June 2027                 [Page 22]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
    be blank space (composed of at least one space, newline, and/or
@@ -1285,9 +1285,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 23]
+Bormann                    Expires 8 June 2027                 [Page 23]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
    {1: "to", 1: "from"}
@@ -1341,9 +1341,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 24]
+Bormann                    Expires 8 June 2027                 [Page 24]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
    The string-based forms use their string literal as a shorthand form
@@ -1397,9 +1397,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 25]
+Bormann                    Expires 8 June 2027                 [Page 25]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
    sequence literal, the input is a CBOR sequence of elements of the
@@ -1453,9 +1453,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 26]
+Bormann                    Expires 8 June 2027                 [Page 26]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
       h'48656c6c6f20776f726c64'
@@ -1509,9 +1509,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 27]
+Bormann                    Expires 8 June 2027                 [Page 27]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
              +================================+==============+
@@ -1565,9 +1565,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 28]
+Bormann                    Expires 8 June 2027                 [Page 28]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
    As an additional case, the uppercase app-string prefix IP can be used
@@ -1621,9 +1621,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 29]
+Bormann                    Expires 8 June 2027                 [Page 29]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
 3.4.  Cryptographic Hash Values: hash
@@ -1677,9 +1677,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 30]
+Bormann                    Expires 8 June 2027                 [Page 30]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
 3.5.  String Concatenation: b1 and t1
@@ -1733,9 +1733,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 31]
+Bormann                    Expires 8 June 2027                 [Page 31]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
 3.6.  Creating Indefinite-length Encoded Strings: ilbs and ilts
@@ -1789,9 +1789,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 32]
+Bormann                    Expires 8 June 2027                 [Page 32]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
    🔧 "[float'fe00', float'fe00'_2, float'47110815']" -tpretty ➔
@@ -1845,9 +1845,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 33]
+Bormann                    Expires 8 June 2027                 [Page 33]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
    When creating CDN as input for a diagnostic CBOR encoder in order to
@@ -1901,9 +1901,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 34]
+Bormann                    Expires 8 June 2027                 [Page 34]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
           +====================+===================+===========+
@@ -1957,9 +1957,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 35]
+Bormann                    Expires 8 June 2027                 [Page 35]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
         +====+==============+====================+===============+
@@ -1972,7 +1972,7 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
         +----+--------------+--------------------+---------------+
         | 2  | 'A'_1        | 59000141           | 4141          |
         +----+--------------+--------------------+---------------+
-        | 3  | "A"_1        | 79000161           | 6161          |
+        | 3  | "A"_1        | 79000141           | 6141          |
         +----+--------------+--------------------+---------------+
         | 4  | [_1 "bar"]   | 99000163626172     | 8163626172    |
         +----+--------------+--------------------+---------------+
@@ -2013,9 +2013,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 36]
+Bormann                    Expires 8 June 2027                 [Page 36]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
       |  Truncation or rounding semantics imply performing changes at
@@ -2069,9 +2069,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 37]
+Bormann                    Expires 8 June 2027                 [Page 37]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
    At the same position, encoding indicators for specifying the size of
@@ -2111,9 +2111,8 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 5.  ABNF Definitions
 
-   This section collects grammars in ABNF form ([STD68] as extended in
-   [RFC7405]) that serve to define the syntax of CDN and some prefixed
-   literals.
+   This section collects grammars in ABNF form ([STD68] that serve to
+   define the syntax of CDN and some prefixed literals.
 
       |  Implementation note: The ABNF definitions in this section are
       |  intended to be useful in a Parsing Expression Grammar (PEG)
@@ -2125,9 +2124,10 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 38]
+
+Bormann                    Expires 8 June 2027                 [Page 38]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
 5.1.  Overall ABNF Definition for Concise Diagnostic Notation
@@ -2181,9 +2181,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 39]
+Bormann                    Expires 8 June 2027                 [Page 39]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
    simple          = %s"false"
@@ -2237,9 +2237,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 40]
+Bormann                    Expires 8 June 2027                 [Page 40]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
    ends-in-star    = *non-star 1*"*"
@@ -2293,9 +2293,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 41]
+Bormann                    Expires 8 June 2027                 [Page 41]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
                    / two-surrogate
@@ -2349,9 +2349,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 42]
+Bormann                    Expires 8 June 2027                 [Page 42]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
    lcalpha         = %x61-7A ; a-z
@@ -2405,9 +2405,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 43]
+Bormann                    Expires 8 June 2027                 [Page 43]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
              decimal notation, see Section 5.12.3 of [IEEE754],
@@ -2461,9 +2461,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 44]
+Bormann                    Expires 8 June 2027                 [Page 44]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
      |  In a PEG parser that implements predicates, these matching
@@ -2517,9 +2517,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 45]
+Bormann                    Expires 8 June 2027                 [Page 45]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
        +------------+---------------------------+-----------------+
@@ -2573,9 +2573,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 46]
+Bormann                    Expires 8 June 2027                 [Page 46]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
 5.2.1.  h: ABNF Definition of Hexadecimal representation of a byte
@@ -2629,9 +2629,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 47]
+Bormann                    Expires 8 June 2027                 [Page 47]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
    This syntax allows both the classic (Section 4 of [RFC4648]) and the
@@ -2685,9 +2685,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 48]
+Bormann                    Expires 8 June 2027                 [Page 48]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
 5.2.4.  ip: ABNF Definition of Textual Representation of an IP Address
@@ -2741,9 +2741,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 49]
+Bormann                    Expires 8 June 2027                 [Page 49]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
    For app-extensions that only use printable ASCII characters (from
@@ -2797,9 +2797,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 50]
+Bormann                    Expires 8 June 2027                 [Page 50]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
    r-non-lf = %x0D / %x20-5f / %x61-7f / NONASCII / shortrawdelim
@@ -2853,9 +2853,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 51]
+Bormann                    Expires 8 June 2027                 [Page 51]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
 5.3.2.  b64'': ABNF Definition of Integrated Parser
@@ -2909,9 +2909,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 52]
+Bormann                    Expires 8 June 2027                 [Page 52]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
    raw-app-string-b64 = %s"b64" startrawdelim r-app-string-b64
@@ -2965,9 +2965,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 53]
+Bormann                    Expires 8 June 2027                 [Page 53]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
       (see Section 2.3 of RFC 8126 [BCP26])
@@ -3021,9 +3021,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 54]
+Bormann                    Expires 8 June 2027                 [Page 54]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
 6.2.  Media Type
@@ -3077,9 +3077,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 55]
+Bormann                    Expires 8 June 2027                 [Page 55]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
 6.3.  Content-Format
@@ -3133,9 +3133,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 56]
+Bormann                    Expires 8 June 2027                 [Page 56]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
    Tools that process app-extensions need to be configured out of band
@@ -3189,9 +3189,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 57]
+Bormann                    Expires 8 June 2027                 [Page 57]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
               std.org/jtc1/sc22/wg21/docs/papers/2023/n4950.pdf
@@ -3224,10 +3224,6 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
               RFC 3986, DOI 10.17487/RFC3986, January 2005,
               <https://www.rfc-editor.org/rfc/rfc3986>.
 
-   [RFC7405]  Kyzivat, P., "Case-Sensitive String Support in ABNF",
-              STD 68, RFC 7405, DOI 10.17487/RFC7405, December 2014,
-              <https://www.rfc-editor.org/rfc/rfc7405>.
-
    [RFC8742]  Bormann, C., "Concise Binary Object Representation (CBOR)
               Sequences", RFC 8742, DOI 10.17487/RFC8742, February 2020,
               <https://www.rfc-editor.org/rfc/rfc8742>.
@@ -3242,17 +3238,17 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
               DOI 10.17487/RFC9485, October 2023,
               <https://www.rfc-editor.org/rfc/rfc9485>.
 
-
-
-
-Bormann                    Expires 4 May 2027                  [Page 58]
-
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
-
-
    [STD63]    Internet Standard 63,
               <https://www.rfc-editor.org/info/std63>.
               At the time of writing, this STD comprises the following:
+
+
+
+
+Bormann                    Expires 8 June 2027                 [Page 58]
+
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
+
 
               Yergeau, F., "UTF-8, a transformation format of ISO
               10646", STD 63, RFC 3629, DOI 10.17487/RFC3629, November
@@ -3266,6 +3262,10 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
               Specifications: ABNF", STD 68, RFC 5234,
               DOI 10.17487/RFC5234, January 2008,
               <https://www.rfc-editor.org/info/rfc5234>.
+
+              Kyzivat, P., "Case-Sensitive String Support in ABNF",
+              STD 68, RFC 7405, DOI 10.17487/RFC7405, December 2014,
+              <https://www.rfc-editor.org/info/rfc7405>.
 
    [STD80]    Internet Standard 80,
               <https://www.rfc-editor.org/info/std80>.
@@ -3301,9 +3301,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 59]
+Bormann                    Expires 8 June 2027                 [Page 59]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
    [I-D.bormann-t2trg-deref-id]
@@ -3357,9 +3357,9 @@ Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 60]
+Bormann                    Expires 8 June 2027                 [Page 60]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
    [RFC9682]  Bormann, C., "Updates to the Concise Data Definition
@@ -3413,9 +3413,9 @@ Appendix A.  CDN and CDDL
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 61]
+Bormann                    Expires 8 June 2027                 [Page 61]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
    For engineers that are using both CDN and CDDL, it is easy to write
@@ -3469,9 +3469,9 @@ List of Figures
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 62]
+Bormann                    Expires 8 June 2027                 [Page 62]
 
-Internet-Draft      Concise Diagnostic Notation (CDN)       October 2026
+Internet-Draft      Concise Diagnostic Notation (CDN)      December 2026
 
 
    Figure 3:  Overall ABNF Definition of CDN
@@ -3525,4 +3525,4 @@ Author's Address
 
 
 
-Bormann                    Expires 4 May 2027                  [Page 63]
+Bormann                    Expires 8 June 2027                 [Page 63]
